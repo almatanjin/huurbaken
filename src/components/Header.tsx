@@ -47,12 +47,12 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-md">
-        <div className="wrap flex min-h-[76px] items-center justify-between gap-4">
+        <div className="wrap flex min-h-[76px] items-center justify-between gap-3 min-[360px]:gap-4">
           <Link href="/" aria-label={t('home')} className="flex items-center gap-2 text-ink no-underline">
             <LogoMark />
-            <span className="font-display text-[22px] font-semibold tracking-[-0.02em]">huurbaken</span>
+            <span className="font-display text-[19px] font-semibold tracking-[-0.02em] min-[360px]:text-[22px]">huurbaken</span>
           </Link>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 min-[360px]:gap-2.5">
             <LanguageSwitch />
             <button ref={openBtn} type="button" className="mbtn" aria-label={t('menuOpen')} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen(true)}>
               <span /><span />

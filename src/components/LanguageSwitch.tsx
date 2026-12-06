@@ -23,7 +23,7 @@ export default function LanguageSwitch({ dark = false, onSwitch }: { dark?: bool
             aria-label={localeLabel(l)}
             aria-current={active ? 'true' : undefined}
             onClick={onSwitch}
-            className={`rounded-full px-[13px] py-2 no-underline transition-colors duration-300 ${
+            className={`rounded-full px-[10px] py-2 min-[360px]:px-[13px] no-underline transition-colors duration-300 ${
               active ? (dark ? 'bg-paper text-ink' : 'bg-white text-ink') : dark ? 'text-paper hover:text-orange' : 'text-ink hover:text-orange-deep'
             }`}
           >
