@@ -133,7 +133,7 @@
     "line2": "uw huurders erin",
     "call": "Bel ons",
     "offer": "Vraag een bod aan",
-    "photoAlt": "Een lachend stel houdt de sleutels omhoog van het pand dat ze net hebben gekocht, naast een rood bord met “verkocht”"
+    "photoAlt": "Mensen praten en lachen samen in een tuin onder lichtslingers bij een huis"
   },
   "journey": {
     "title": "Zo verloopt de verkoop",
@@ -267,7 +267,7 @@
     "address": "Amsterdam, Nederland",
     "rights": "© {year} Huurbaken. Alle rechten voorbehouden.",
     "top": "Naar boven",
-    "links": ["Hoe het werkt", "Wat wij kopen", "Waarom wij", "Vraag een bod aan", "Veelgestelde vragen", "Privacy"],
+    "links": ["Hoe het werkt", "Wat wij kopen", "Waarom wij", "Vraag een bod aan", "Veelgestelde vragen"],
     "otherLanguage": "English"
   },
   "privacy": {

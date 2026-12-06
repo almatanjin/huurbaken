@@ -9,7 +9,7 @@ import { ArrowIcon, PhoneIcon } from './icons';
 import { SITE } from '@/lib/site';
 import { otherLocale, type Locale } from '@/lib/locale';
 
-const LINK_TARGETS = ['/#how', '/#cases', '/#why', '/#offer', '/#faq', '/privacy'];
+const LINK_TARGETS = ['/#how', '/#cases', '/#why', '/#offer', '/#faq'];
 const WORD = 'huurbaken';
 // Outline of the new mark (the 7-wide roof stroke and the beacon dot), drawn as a line before the mark fills in
 const MARK_LINE = 'M2.4 27.65 24 3.78l21.6 23.87-5.2 4.7L24 14.22 7.6 32.35zM18.8 36a5.2 5.2 0 1 0 10.4 0 5.2 5.2 0 1 0-10.4 0z';

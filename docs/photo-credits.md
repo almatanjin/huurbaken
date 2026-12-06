@@ -10,10 +10,7 @@ Case photos for "Properties we recently bought" (cropped to 16:10, 2560 px wide)
 - `case-torenvilla.jpg` — "Overzicht dubbele villa met torens gezien vanaf straatzijde - Haarlem - 20407142 - RCE" by Chris Booms (Rijksdienst voor het Cultureel Erfgoed). https://commons.wikimedia.org/wiki/File:Overzicht_dubbele_villa_met_torens_gezien_vanaf_straatzijde_-_Haarlem_-_20407142_-_RCE.jpg
 - `case-wassenaar.jpg` — "Huis in wassenaar" by Rudolphous (cropped). https://commons.wikimedia.org/wiki/File:Huis_in_wassenaar.jpg
 
-Photo band ("Sell with your tenants in place") — Pexels licence (free to use, no attribution required):
-
-- `band-happy-owners.jpg` — couple with keys beside a "sold" sign, by Thirdman on Pexels (resized to 3200 px). https://www.pexels.com/photo/8482895/
-
 # Photos supplied by the site owner
 
 - `hero-building.jpg` — supplied by the site owner for use on this site.
+- `home.jpg` — photo band ("Sell with your tenants in place"), supplied by the site owner for use on this site.

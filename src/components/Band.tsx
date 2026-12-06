@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { ArrowIcon, PhoneIcon } from './icons';
 import { SITE } from '@/lib/site';
-import bandPhoto from '../../public/images/band-happy-owners.jpg';
+import bandPhoto from '../../public/images/home.jpg';
 
 /**
  * Photo band: new owners with their keys (Pexels, by Thirdman; docs/photo-credits.md).
@@ -15,7 +15,7 @@ export default async function Band() {
       {/* .band scales in (ScrollFx). The notches sit outside the rounded clip: inside it, the clip's
           anti-aliased top edge let the dark background show through as a hairline above them. */}
       <div className="band relative">
-        <div className="relative flex h-[90vh] min-h-[520px] flex-col items-center justify-end overflow-hidden rounded-[22px] bg-ink px-5 pb-10 sm:rounded-[28px] sm:pb-14">
+        <div className="relative flex h-[60vh] md:h-[90vh] md:min-h-[520px] flex-col items-center justify-end overflow-hidden rounded-[22px] bg-ink px-5 pb-10 sm:rounded-[28px] sm:pb-14">
           <Image
             src={bandPhoto}
             alt={t('photoAlt')}

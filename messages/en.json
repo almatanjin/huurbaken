@@ -133,7 +133,7 @@
     "line2": "tenants in place",
     "call": "Call us",
     "offer": "Get an offer",
-    "photoAlt": "A smiling couple holds up the keys to the building they just bought, next to a red sign marked “sold”"
+    "photoAlt": "People smiling and talking together in a garden beneath string lights outside a house"
   },
   "journey": {
     "title": "The journey of selling",
@@ -261,7 +261,7 @@
     "address": "Amsterdam, Netherlands",
     "rights": "© {year} Huurbaken. All rights reserved.",
     "top": "Back to top",
-    "links": ["How it works", "What we buy", "Why us", "Get an offer", "FAQ", "Privacy"],
+    "links": ["How it works", "What we buy", "Why us", "Get an offer", "FAQ"],
     "otherLanguage": "Nederlands"
   },
   "privacy": {
