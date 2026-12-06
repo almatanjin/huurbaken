@@ -90,16 +90,31 @@ export default function ScrollFx() {
         gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: E, scrollTrigger: { trigger: el, start: 'top 88%' } }));
       gsap.utils.toArray<HTMLElement>('[data-reveal-group="up"]').forEach((group) =>
         gsap.from(group.children, { y: 50, opacity: 0, duration: 0.9, stagger: 0.09, ease: E, scrollTrigger: { trigger: group, start: 'top 85%' } }));
-      gsap.utils.toArray<SVGElement>('.why-dots').forEach((svg) =>
-        gsap.from(svg.querySelectorAll('circle'), { scale: 0, transformOrigin: '50% 50%', duration: 0.4, stagger: 0.03, ease: 'back.out(3)', scrollTrigger: { trigger: svg, start: 'top 85%' } }));
 
-      // Case cards: each new card slides over the last, which shrinks back
-      const cards = gsap.utils.toArray<HTMLElement>('.case-card');
-      cards.forEach((card, i) => {
-        gsap.from(card.querySelector('.case-info'), { x: 80, opacity: 0, duration: 1, ease: E, scrollTrigger: { trigger: card, start: 'top 70%' } });
-        const next = cards[i + 1];
-        if (next) gsap.to(card, { scale: 0.94, filter: 'brightness(0.93)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true } });
-      });
+      // Why Huurbaken: the statement rises line by line, then the second line's words fill in as you scroll.
+      // Each row draws its hairline, then the number, title, text and icon dots follow.
+      const why = document.getElementById('why');
+      if (why) {
+        const wq = gsap.utils.selector(why);
+        gsap.from(wq('.why-eyebrow'), { y: 16, opacity: 0, duration: 0.8, ease: E, scrollTrigger: { trigger: why, start: 'top 85%' } });
+        gsap.from(wq('.why-line > span'), { yPercent: 105, duration: 1.1, stagger: 0.12, ease: 'power4.out', scrollTrigger: { trigger: why, start: 'top 80%' } });
+        gsap.fromTo(wq('.why-line2 .why-w'), { color: '#C4C1B8' }, {
+          color: '#1D1D1F', stagger: 0.25, ease: 'none',
+          scrollTrigger: { trigger: wq('.why-line2')[0], start: 'top 80%', end: 'top 40%', scrub: 0.8 }
+        });
+        wq('.why-row').forEach((row) => {
+          const rq = gsap.utils.selector(row);
+          const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 88%' } });
+          tl.from(rq('.why-rule'), { scaleX: 0, duration: 1.2, ease: 'expo.out' });
+          if (row.classList.contains('why-end')) return;
+          tl.from(rq('.why-num > span'), { yPercent: 110, duration: 0.7, ease: 'power3.out' }, 0.1)
+            .from(rq('.why-title'), { y: 28, opacity: 0, duration: 0.9, ease: E }, 0.15)
+            .from(rq('.why-text'), { y: 22, opacity: 0, duration: 0.9, ease: E }, 0.25)
+            .from(rq('.why-dots circle'), { scale: 0, duration: 0.45, stagger: { each: 0.03, from: 'random' }, ease: 'back.out(3)' }, 0.3);
+        });
+      }
+
+      // Cases: the pinned slider runs its own ScrollTriggers (CasesSlider.tsx)
 
       // Photo band: lines rise, photo eases in
       const band = document.querySelector('.band');

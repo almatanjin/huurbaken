@@ -117,7 +117,10 @@
     "transferIn": "Transfer in {weeks}"
   },
   "why": {
+    "eyebrow": "Why Huurbaken",
     "title": "Where certainty meets a fair price",
+    "line1": "Where certainty",
+    "line2": "meets a fair price.",
     "items": [
       { "title": "Tenants stay", "text": "Same rent, same terms, a personal letter to every tenant." },
       { "title": "Fixed offer", "text": "A written price in 48 hours that does not drop after inspection." },

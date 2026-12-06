@@ -117,7 +117,10 @@
     "transferIn": "Overdracht in {weeks}"
   },
   "why": {
+    "eyebrow": "Waarom Huurbaken",
     "title": "Zekerheid en een eerlijke prijs",
+    "line1": "Zekerheid",
+    "line2": "en een eerlijke prijs.",
     "items": [
       { "title": "Huurders blijven", "text": "Zelfde huur, zelfde voorwaarden, een persoonlijke brief aan elke huurder." },
       { "title": "Vast bod", "text": "Binnen 48 uur een schriftelijke prijs die na de keuring niet daalt." },
