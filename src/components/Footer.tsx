@@ -108,7 +108,7 @@ export default function Footer() {
                 <li><a href={`mailto:${SITE.email}`} className="ft-link">{SITE.email}</a></li>
               </ul>
               <h3 className="ft-label mt-8">{t('office')}</h3>
-              <p className="m-0 text-[17px] text-ink">{t('address')}</p>
+              <p className="m-0 text-[15px] text-ink">{t('address')}</p>
             </div>
           </div>
         </div>
