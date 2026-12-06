@@ -91,11 +91,12 @@
 /* Full-screen menu */
 .menu { position: fixed; inset: 0; height: 100dvh; z-index: 60; background: var(--color-ink); color: var(--color-paper); display: flex; flex-direction: column; overflow-y: auto; transform: translateY(-101%); visibility: hidden; transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s 0.8s; }
 .menu.on { transform: none; visibility: visible; transition: transform 0.8s cubic-bezier(0.77, 0, 0.18, 1), visibility 0s; }
-.mlink { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-display); font-size: clamp(34px, 6.2vw, 92px); line-height: 1.1; letter-spacing: -0.035em; color: var(--color-paper); text-decoration: none; opacity: 0; transform: translateY(40px); transition: opacity 0.6s, transform 0.7s var(--ease-out-expo), color 0.25s; }
-.menu.on .mlink { opacity: 1; transform: none; }
+/* Menu contents: GSAP reveals them (Header.tsx); without motion they simply show */
+.mlink { display: flex; align-items: baseline; gap: 12px; font-family: var(--font-display); font-size: clamp(34px, 6.2vw, 92px); line-height: 1.1; letter-spacing: -0.035em; color: var(--color-paper); text-decoration: none; transition: color 0.25s; }
 .mlink:hover { color: var(--color-orange); }
-.mside { opacity: 0; transition: opacity 0.6s 0.5s; }
-.menu.on .mside { opacity: 1; }
+/* The mask clips the rising label; the padding keeps descenders (g, y) and the hover nudge unclipped */
+.mlink-mask { display: block; overflow: hidden; padding: 0 24px 0.12em 0; margin: 0 -24px -0.12em 0; }
+.mlink-t { display: block; will-change: transform; }
 
 /* Hero */
 .hero-line { display: block; overflow: hidden; padding-bottom: 0.06em; }
