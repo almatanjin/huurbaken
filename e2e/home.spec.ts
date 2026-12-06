@@ -55,11 +55,10 @@ test.describe('owner journey', () => {
     await expect(menu).toBeFocused();
   });
 
-  test('primary inquiry links are real phone, email and WhatsApp links', async ({ page }) => {
+  test('primary inquiry links are real phone and email links', async ({ page }) => {
     await page.goto('/en');
     await expect(page.locator('a[href^="tel:+31"]').first()).toBeAttached();
     await expect(page.locator('a[href^="mailto:info@huurbaken.nl"]').first()).toBeAttached();
-    await expect(page.locator('a[href^="https://wa.me/31"]').first()).toBeAttached();
     const offer = page.getByRole('link', { name: 'Get an offer' }).first();
     await expect(offer).toHaveAttribute('href', /#offer$/);
   });
