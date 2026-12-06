@@ -28,7 +28,7 @@ export default async function Reviews() {
         <span aria-hidden className="block whitespace-nowrap">{t('line1')}</span>
         <span aria-hidden className="block whitespace-nowrap">{t('line2')}</span>
       </h2>
-      <div className="mx-auto flex max-w-[1600px] flex-col gap-4 overflow-hidden">
+      <div className="flex w-full flex-col gap-4 overflow-hidden">
         <div className="mq">{row1.map((r, i) => <Card key={`a${i}`} r={r} i={i} rating={t('rating')} />)}</div>
         <div className="mq r" aria-hidden>{row2.map((r, i) => <Card key={`b${i}`} r={r} i={i + 2} rating={t('rating')} />)}</div>
       </div>
