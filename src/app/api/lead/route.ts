@@ -32,9 +32,15 @@ async function deliver(lead: Lead) {
     if (!res.ok) throw new Error(`Email provider answered ${res.status}`);
     return;
   }
+  const entry = { ...lead, receivedAt: new Date().toISOString() };
+  // Vercel's file system is read-only: without an email provider, keep the lead in the function logs
+  if (process.env.VERCEL && !process.env.LEADS_FILE) {
+    console.log('[lead] received', JSON.stringify(entry));
+    return;
+  }
   const file = path.resolve(process.env.LEADS_FILE ?? './data/leads.ndjson');
   await mkdir(path.dirname(file), { recursive: true });
-  await appendFile(file, JSON.stringify({ ...lead, receivedAt: new Date().toISOString() }) + '\n', 'utf8');
+  await appendFile(file, JSON.stringify(entry) + '\n', 'utf8');
 }
 
 export async function POST(request: Request) {

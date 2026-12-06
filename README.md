@@ -44,7 +44,7 @@ npm run test:e2e              # end-to-end tests on desktop, tablet and phone (P
 | `tests/unit/OfferForm.test.tsx` | The 4-step form: errors, keyboard radios, going back, submitting, server errors, Dutch copy |
 | `tests/unit/Faq.test.tsx` | Accordion: one answer open at a time, ARIA wiring |
 | `tests/unit/LanguageSwitch.test.tsx` | Switch links to the same page in the other language, marks the current one |
-| `e2e/home.spec.ts` | First-visit language detection, language switch + reload, skip link, keyboard menu with Escape, `tel:`/`mailto:`/WhatsApp links, full form submit, no horizontal scrolling |
+| `e2e/home.spec.ts` | First-visit language detection, language switch + reload, skip link, keyboard menu with Escape, `tel:`/`mailto:` links and the offer link, full form submit, no horizontal scrolling |
 
 ## Stack
 
@@ -66,6 +66,7 @@ Every animation respects `prefers-reduced-motion`, and all content is visible wi
 
 - With `RESEND_API_KEY` set, each lead is emailed to `LEAD_NOTIFY_TO`.
 - Otherwise it is appended as one JSON line to `LEADS_FILE` (default `./data/leads.ndjson`).
+- On Vercel without an email provider, the file system is read-only, so each lead is written to the function logs (`[lead] received …`) instead.
 - Spam protection: a hidden honeypot field and 5 requests per IP per 10 minutes.
 
 ## Photos
@@ -101,4 +102,4 @@ tests/ e2e/            Vitest and Playwright tests
 ## Deploy
 
 - **Docker**: any host that runs containers (`docker compose up -d`), behind HTTPS (Caddy, Traefik or the host's proxy).
-- **Vercel**: import the repository; no extra settings needed. Set `NEXT_PUBLIC_SITE_URL` to the live URL.
+- **Vercel**: import the repository; no extra settings needed. The sitemap and canonical links use the project's production domain; set `NEXT_PUBLIC_SITE_URL` to use a custom domain instead.

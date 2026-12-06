@@ -1,7 +1,14 @@
+/** The public address: NEXT_PUBLIC_SITE_URL when set, else the Vercel production domain, else local dev. */
+export function siteUrl(env: Record<string, string | undefined> = process.env) {
+  const vercel = env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ?? env.VERCEL_PROJECT_PRODUCTION_URL;
+  const url = env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : 'http://localhost:3000');
+  return url.replace(/\/$/, '');
+}
+
 /** Contact details and links used across the site. */
 export const SITE = {
   name: 'Huurbaken',
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  url: siteUrl(),
   phoneDisplay: '020 123 4567',
   phoneHref: 'tel:+31201234567',
   email: 'info@huurbaken.nl',
