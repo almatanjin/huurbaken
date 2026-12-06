@@ -12,6 +12,7 @@ const lenis = () => (globalThis as unknown as { __lenis?: LenisLike }).__lenis;
 
 export default function Header() {
   const t = useTranslations('nav');
+  const tf = useTranslations('footer');
   const [open, setOpen] = useState(false);
   const openBtn = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -91,7 +92,7 @@ export default function Header() {
             </div>
             <div>
               <div className="eyebrow mb-1.5 text-faint">{t('office')}</div>
-              Herengracht [00], Amsterdam
+              {tf('address')}
             </div>
             <Link href="/#offer" onClick={close} className="pill o self-start">
               {t('getOffer')}

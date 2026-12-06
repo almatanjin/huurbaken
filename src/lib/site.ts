@@ -30,4 +30,4 @@ export const PHOTOS: { cases: (Photo | null)[] } = {
 };
 
 /** Section anchors, in the order of the main navigation links. */
-export const NAV_ANCHORS = ['#how', '#cases', '#why', '#reviews', '#faq', '#offer'] as const;
+export const NAV_ANCHORS = ['#how', '#cases', '#why', '#reviews', '#faq'] as const;
