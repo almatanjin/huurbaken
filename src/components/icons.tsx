@@ -10,7 +10,7 @@ export const BackIcon = (p: P) => (
   <svg width="16" height="16" viewBox="0 0 24 24" strokeWidth={2.2} {...base} {...p}><path d="M15 6l-6 6 6 6" /></svg>
 );
 export const PhoneIcon = (p: P) => (
-  <svg width="15" height="15" viewBox="0 0 24 24" strokeWidth={2} {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+  <svg width="15" height="15" viewBox="0 0 24 24" strokeWidth={2} className="ph" {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
 );
 export const CheckIcon = (p: P) => (
   <svg width="11" height="11" viewBox="0 0 24 24" strokeWidth={3.2} {...base} {...p}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>

@@ -58,11 +58,17 @@
   letter-spacing: -0.01em; text-decoration: none; border: 0; cursor: pointer; box-sizing: border-box; white-space: nowrap;
   transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s, background-color 0.3s;
 }
-.pill .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--ibg); color: var(--ifg); display: grid; place-items: center; flex: 0 0 auto; transition: transform 0.45s var(--ease-out-expo); }
-.pill .ic svg { transition: transform 0.45s var(--ease-out-expo); }
-.pill:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgb(29 29 31 / 0.45); }
-.pill:hover .ic { transform: scale(1.08); }
-.pill:hover .ic .arrow { transform: rotate(45deg); }
+.pill .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--ibg); color: var(--ifg); display: grid; place-items: center; flex: 0 0 auto; overflow: hidden; transition: scale 0.45s var(--ease-out-expo); }
+/* Hover is for real pointers only; on touch it would stick after a tap. The icon is clipped to its circle:
+   the arrow leaves through the top right and comes back in from the bottom left, the phone gives a quick ring. */
+@media (hover: hover) {
+  .pill:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgb(29 29 31 / 0.45); }
+  .pill:hover .ic { scale: 1.06; }
+  .pill:hover .ic svg { animation: icArrow 0.55s var(--ease-out-expo); }
+  .pill:hover .ic svg.ph { animation: icRing 0.6s ease-in-out; transform-origin: 50% 50%; }
+}
+@keyframes icArrow { 0% { translate: 0 0; } 45% { translate: 130% -130%; } 46% { translate: -130% 130%; } 100% { translate: 0 0; } }
+@keyframes icRing { 0%, 100% { rotate: 0deg; } 20% { rotate: -16deg; } 40% { rotate: 14deg; } 60% { rotate: -10deg; } 80% { rotate: 6deg; } }
 .pill:active { transform: scale(0.97); }
 .pill:disabled { opacity: 0.6; cursor: progress; }
 .pill.o { --bg: var(--color-orange); --ibg: #fff; --ifg: var(--color-orange); }
