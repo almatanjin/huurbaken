@@ -104,7 +104,8 @@
 @media (min-width: 768px) { .hero-stage { --rest: clamp(0px, 5vw, 120px); } }
 .hero-photo { clip-path: inset(0 var(--inset) round var(--radius)); will-change: clip-path; }
 
-/* Notches: a narrow slot cut into the top edge and both sides, with rounded inner corners,
+/* Each corner piece overlaps its slot by 1px, so no hairline of photo shows between them on high-density screens.
+   Notches: a narrow slot cut into the top edge and both sides, with rounded inner corners,
    all scaled to the frame so it keeps the same proportions at every width. */
 .hero-frame {
   --radius: clamp(20px, 2.6vw, 40px);
@@ -116,15 +117,15 @@
 .slot { position: absolute; z-index: 2; background: var(--cut); }
 .slot::before, .slot::after { content: ''; position: absolute; width: var(--fillet); height: var(--fillet); }
 .slot-top { top: -1px; left: 31%; width: var(--slot); height: var(--depth); transform: translateX(calc(-50% + var(--inset) * 0.38)); border-radius: 0 0 999px 999px; }
-.slot-top::before { top: 0; right: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
-.slot-top::after { top: 0; left: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-top::before { top: 0; right: calc(100% - 1px); width: calc(var(--fillet) + 1px); background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-top::after { top: 0; left: calc(100% - 1px); width: calc(var(--fillet) + 1px); background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
 .slot-left, .slot-right { display: none; height: var(--slot); width: var(--depth); transform: translateY(-50%); }
 .slot-left { left: -1px; border-radius: 0 999px 999px 0; transform: translate(var(--inset), -50%); }
 .slot-right { right: -1px; border-radius: 999px 0 0 999px; transform: translate(calc(var(--inset) * -1), -50%); }
-.slot-left::before { bottom: 100%; left: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
-.slot-left::after { top: 100%; left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
-.slot-right::before { bottom: 100%; right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
-.slot-right::after { top: 100%; right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-left::before { bottom: calc(100% - 1px); left: 0; height: calc(var(--fillet) + 1px); background: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-left::after { top: calc(100% - 1px); left: 0; height: calc(var(--fillet) + 1px); background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-right::before { bottom: calc(100% - 1px); right: 0; height: calc(var(--fillet) + 1px); background: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-right::after { top: calc(100% - 1px); right: 0; height: calc(var(--fillet) + 1px); background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
 @media (min-width: 640px) { .slot-left, .slot-right { display: block; } }
 
 /* Glass case card */
