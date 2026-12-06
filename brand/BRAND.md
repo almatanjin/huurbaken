@@ -1,6 +1,6 @@
 # Huurbaken brand
 
-**Huurbaken** = *huur* (rent) + *baken* (beacon). The mark is a Dutch gable whose two window slots form an **H**, with a small beacon window cut out near the top.
+**Huurbaken** = *huur* (rent) + *baken* (beacon). The mark is a sharp roof line with a single orange beacon dot beneath it: a home, lit.
 
 ## Files
 
@@ -9,7 +9,7 @@
 | `logo.svg` | Full logo, mark + wordmark (outlined, no font needed), dark |
 | `logo-light.svg` | Full logo for dark backgrounds |
 | `logo-mark.svg` | Mark only |
-| `favicon.svg` / `favicon.ico` | Browser icon (mark on matte black, orange beacon) |
+| `favicon.svg` / `favicon.ico` | Browser icon (mark on matte black) |
 | `apple-touch-icon.png` | 180 × 180 home-screen icon |
 
 ## Colours
