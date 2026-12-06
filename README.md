@@ -1,10 +1,10 @@
 # Huurbaken
 
-Website for **Huurbaken**, a (fictional) company that buys rented homes and buildings directly from their owners. The one goal of the site: owners leave their details so Huurbaken can contact them.
+Website for **Huurbaken**, a company that buys rented homes and buildings directly from their owners. The one goal of the site: owners leave their details so Huurbaken can contact them.
 
 - Bilingual: **Dutch** (default, `/nl`) and **English** (`/en`), with a language switch that remembers the choice
 - Fully responsive: phone, tablet and desktop, tested at 390 px, 820 px and 1440 px
-- Animated with **GSAP + ScrollTrigger**, **Lenis** smooth scrolling and a **three.js** voxel building in the hero
+- Animated with **GSAP + ScrollTrigger** and **Lenis** smooth scrolling; the hero is a real photo in a notched frame with a glass case card
 - A 4-step offer form with validation, a lead API and spam protection
 - Runs with **Docker**
 
@@ -78,6 +78,8 @@ export const PHOTOS = { cases: ['/images/case-1.jpg', '/images/case-2.jpg', '/im
 
 A card shows its photo only when a path is set, so missing files never break the layout. Use free photos (Unsplash, Pexels) and keep their licence.
 
+Hero photo: `public/images/hero-building.jpg`, supplied by the site owner.
+
 ## Brand
 
 Logo files, colour codes and font names are in [`/brand`](brand/BRAND.md).
@@ -88,7 +90,7 @@ Logo files, colour codes and font names are in [`/brand`](brand/BRAND.md).
 src/
   app/[locale]/        pages (home, privacy, 404) and the html layout
   app/api/lead/        lead endpoint
-  components/          one file per section, plus ScrollFx, SmoothScroll, CursorGlow
+  components/          one file per section, plus ScrollFx and SmoothScroll
   i18n/                next-intl routing and request config
   lib/                 lead schema, locale helpers, site settings
 messages/              nl.json, en.json

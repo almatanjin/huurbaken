@@ -42,7 +42,8 @@
 
 @layer components {
 /* Layout helpers */
-.wrap { width: 100%; padding-inline: 1rem; box-sizing: border-box; }
+/* Content is capped at 1600px and centred; section backgrounds still run full width. */
+.wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: 1rem; box-sizing: border-box; }
 @media (min-width: 640px) { .wrap { padding-inline: 2rem; } }
 .display { font-weight: 400; letter-spacing: -0.035em; line-height: 1.02; margin: 0; }
 .eyebrow { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -96,6 +97,48 @@
 .hero-line + .hero-line > span { animation-delay: 0.09s; }
 @keyframes rise { from { transform: translateY(105%); } }
 .notch { position: absolute; background: var(--color-paper); }
+
+/* Hero frame. --t: 1 = resting inset, 0 = open to the page padding (tweened by GSAP in ScrollFx).
+   --inset is how far the clip sits in from each side; everything on the edge follows it. */
+.hero-stage { --t: 1; --rest: 0px; --inset: calc(var(--rest) * var(--t)); }
+@media (min-width: 768px) { .hero-stage { --rest: clamp(0px, 5vw, 120px); } }
+.hero-photo { clip-path: inset(0 var(--inset) round var(--radius)); will-change: clip-path; }
+
+/* Notches: a narrow slot cut into the top edge and both sides, with rounded inner corners,
+   all scaled to the frame so it keeps the same proportions at every width. */
+.hero-frame {
+  --radius: clamp(20px, 2.6vw, 40px);
+  --slot: clamp(10px, 1.25vw, 20px);
+  --depth: clamp(30px, 5.2vw, 80px);
+  --fillet: clamp(10px, 1.5vw, 24px);
+  --cut: var(--page-bg, var(--color-paper));
+}
+.slot { position: absolute; z-index: 2; background: var(--cut); }
+.slot::before, .slot::after { content: ''; position: absolute; width: var(--fillet); height: var(--fillet); }
+.slot-top { top: -1px; left: 31%; width: var(--slot); height: var(--depth); transform: translateX(calc(-50% + var(--inset) * 0.38)); border-radius: 0 0 999px 999px; }
+.slot-top::before { top: 0; right: 100%; background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-top::after { top: 0; left: 100%; background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-left, .slot-right { display: none; height: var(--slot); width: var(--depth); transform: translateY(-50%); }
+.slot-left { left: -1px; border-radius: 0 999px 999px 0; transform: translate(var(--inset), -50%); }
+.slot-right { right: -1px; border-radius: 999px 0 0 999px; transform: translate(calc(var(--inset) * -1), -50%); }
+.slot-left::before { bottom: 100%; left: 0; background: radial-gradient(circle at 100% 0, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-left::after { top: 100%; left: 0; background: radial-gradient(circle at 100% 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-right::before { bottom: 100%; right: 0; background: radial-gradient(circle at 0 0, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+.slot-right::after { top: 100%; right: 0; background: radial-gradient(circle at 0 100%, transparent calc(var(--fillet) - 0.5px), var(--cut) var(--fillet)); }
+@media (min-width: 640px) { .slot-left, .slot-right { display: block; } }
+
+/* Glass case card */
+.hero-card { z-index: 3; background: linear-gradient(160deg, rgb(29 29 31 / 0.48), rgb(29 29 31 / 0.3)); text-shadow: 0 1px 8px rgb(20 40 70 / 0.25); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.4), 0 20px 40px -20px rgb(20 40 70 / 0.35); }
+
+/* Cases: pinned "track record" slider (CasesSlider.tsx) */
+.cases-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s 0.45s; }
+.cases-slide.on { opacity: 1; visibility: visible; transition: opacity 0.45s ease, visibility 0s; }
+.cases-track { top: 68vh; z-index: 2; }
+.cases-thumb { position: relative; flex: 0 0 auto; height: 9rem; aspect-ratio: 1.5; border: 0; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer; background: var(--color-stone); transition: margin-top 0.5s ease, box-shadow 0.3s; }
+.cases-thumb.on { margin-top: -2rem; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.55); }
+@media (min-width: 768px) { .cases-thumb { height: 10rem; } .cases-thumb.on { margin-top: -4rem; } }
+@media (min-width: 1025px) { .cases-thumb { height: 11rem; } }
+@media (max-width: 767px) { .cases-track { top: 71vh; } }
 
 /* Friction section */
 .frows { list-style: none; margin: 32px 0 0; padding: 0; }

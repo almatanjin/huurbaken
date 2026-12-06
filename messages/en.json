@@ -20,12 +20,10 @@
     "line1": "We buy rented property.",
     "line2": "Your tenants stay.",
     "intro": "Huurbaken buys homes and buildings directly from their owners, with the leases in place. A fixed offer within 48 hours and a notary date you choose.",
-    "formTitle": "Fixed offer in 48 hours",
-    "formNote": "Free · non-binding",
-    "postcodeLabel": "Postcode + house number",
-    "postcodePlaceholder": "1017 AB 24",
-    "start": "Start",
-    "sceneLabel": "A pixel apartment building assembling itself, with lit windows"
+    "cardTitle": "Utrecht, 24 flats",
+    "cardText": "Bought with every lease in place. Offer in 48 hours, notary in five weeks.",
+    "cardCta": "View cases",
+    "photoAlt": "Ornate cream apartment facade with wrought-iron balconies under a deep blue sky"
   },
   "friction": {
     "heading": "Selling a rented home, without the usual friction",
@@ -51,9 +49,33 @@
     "status": "Status",
     "completed": "Completed",
     "items": [
-      { "name": "Keizersgracht 214", "tags": "Canal house · Amsterdam · 6 apartments", "city": "Amsterdam-Centrum", "units": "6 rented apartments, 1 shop", "offer": "€2.1M – €2.4M", "weeks": "4 weeks", "image": "Canal house on the Keizersgracht in Amsterdam" },
-      { "name": "Blok West", "tags": "Apartment block · Rotterdam · 18 units", "city": "Rotterdam-West", "units": "18 rented apartments", "offer": "€3.6M – €3.9M", "weeks": "6 weeks", "image": "Apartment block in Rotterdam-West" },
-      { "name": "Hofje Zuid", "tags": "Courtyard homes · Utrecht · 9 units", "city": "Utrecht-Zuid", "units": "9 rented family homes", "offer": "€2.7M – €2.9M", "weeks": "3 weeks", "image": "Courtyard homes in Utrecht-Zuid" }
+      {
+        "name": "Keizersgracht 214",
+        "tags": "Canal house · Amsterdam · 6 apartments",
+        "city": "Amsterdam-Centrum",
+        "units": "6 rented apartments, 1 shop",
+        "offer": "€2.1M – €2.4M",
+        "weeks": "4 weeks",
+        "image": "Canal house on the Keizersgracht in Amsterdam"
+      },
+      {
+        "name": "Blok West",
+        "tags": "Apartment block · Rotterdam · 18 units",
+        "city": "Rotterdam-West",
+        "units": "18 rented apartments",
+        "offer": "€3.6M – €3.9M",
+        "weeks": "6 weeks",
+        "image": "Apartment block in Rotterdam-West"
+      },
+      {
+        "name": "Hofje Zuid",
+        "tags": "Courtyard homes · Utrecht · 9 units",
+        "city": "Utrecht-Zuid",
+        "units": "9 rented family homes",
+        "offer": "€2.7M – €2.9M",
+        "weeks": "3 weeks",
+        "image": "Courtyard homes in Utrecht-Zuid"
+      }
     ]
   },
   "why": {
@@ -76,10 +98,30 @@
     "step": "Step",
     "open": "OPEN",
     "steps": [
-      { "title": "Valuation", "meta": "Day 1–2", "body": "Tell us about the property. A valuer reviews the rent roll, leases and condition, usually without visiting your tenants.", "alt": "Pixel icon of a house" },
-      { "title": "Fixed offer", "meta": "Within 48 hours", "body": "A written offer with the price, costs and conditions. It only changes if the facts you gave were wrong.", "alt": "Pixel icon of a hand making an offer" },
-      { "title": "Notary", "meta": "2–6 weeks", "body": "You choose the date. The notary prepares the deed, transfers the leases and settles the deposits.", "alt": "Pixel icon of a rocket, for a fast transfer" },
-      { "title": "Payment", "meta": "Transfer day", "body": "The full price is paid on the transfer day. Every tenant gets a personal letter from us.", "alt": "Pixel icon of a house key" }
+      {
+        "title": "Valuation",
+        "meta": "Day 1–2",
+        "body": "Tell us about the property. A valuer reviews the rent roll, leases and condition, usually without visiting your tenants.",
+        "alt": "Pixel icon of a house"
+      },
+      {
+        "title": "Fixed offer",
+        "meta": "Within 48 hours",
+        "body": "A written offer with the price, costs and conditions. It only changes if the facts you gave were wrong.",
+        "alt": "Pixel icon of a hand making an offer"
+      },
+      {
+        "title": "Notary",
+        "meta": "2–6 weeks",
+        "body": "You choose the date. The notary prepares the deed, transfers the leases and settles the deposits.",
+        "alt": "Pixel icon of a rocket, for a fast transfer"
+      },
+      {
+        "title": "Payment",
+        "meta": "Transfer day",
+        "body": "The full price is paid on the transfer day. Every tenant gets a personal letter from us.",
+        "alt": "Pixel icon of a house key"
+      }
     ]
   },
   "reviews": {
@@ -87,9 +129,21 @@
     "note": "Test data · fictional owners",
     "rating": "5 out of 5",
     "items": [
-      { "q": "My tenant has lived there for eleven years. She never had to deal with a single viewing.", "n": "Marieke V.", "p": "Flat, Utrecht" },
-      { "q": "Four heirs, one building, one price. The offer was on the table two days after our call.", "n": "Jeroen de B.", "p": "Building, Haarlem" },
-      { "q": "I picked the notary date around my holiday. Everything else was handled for me.", "n": "Annelies K.", "p": "Two homes, Rotterdam" },
+      {
+        "q": "My tenant has lived there for eleven years. She never had to deal with a single viewing.",
+        "n": "Marieke V.",
+        "p": "Flat, Utrecht"
+      },
+      {
+        "q": "Four heirs, one building, one price. The offer was on the table two days after our call.",
+        "n": "Jeroen de B.",
+        "p": "Building, Haarlem"
+      },
+      {
+        "q": "I picked the notary date around my holiday. Everything else was handled for me.",
+        "n": "Annelies K.",
+        "p": "Two homes, Rotterdam"
+      },
       { "q": "The price did not move after the inspection. That alone made it worth it.", "n": "Ruud S.", "p": "Apartment, The Hague" }
     ]
   },
@@ -99,9 +153,18 @@
     "intro": "Not listed? Call or message us. A real person answers, usually within the hour.",
     "items": [
       { "q": "Do my tenants have to leave?", "a": "No. We take over every lease exactly as it is: same rent, same terms, same end date." },
-      { "q": "How do you set the price?", "a": "We look at the rent roll, the lease terms, the condition and recent sales nearby. You get the full calculation with the offer." },
-      { "q": "Is the offer binding for me?", "a": "No. The offer binds us, not you. You decide whether to accept, and saying no costs you nothing." },
-      { "q": "Do you buy properties that need repairs?", "a": "Yes. Outdated kitchens, damp, overdue maintenance: we price it in and buy the property as it is." },
+      {
+        "q": "How do you set the price?",
+        "a": "We look at the rent roll, the lease terms, the condition and recent sales nearby. You get the full calculation with the offer."
+      },
+      {
+        "q": "Is the offer binding for me?",
+        "a": "No. The offer binds us, not you. You decide whether to accept, and saying no costs you nothing."
+      },
+      {
+        "q": "Do you buy properties that need repairs?",
+        "a": "Yes. Outdated kitchens, damp, overdue maintenance: we price it in and buy the property as it is."
+      },
       { "q": "Who pays the notary and transfer costs?", "a": "We do. The price in the offer is the amount you receive on transfer day." },
       { "q": "How fast can the sale close?", "a": "Usually 2 to 6 weeks after you accept, on a date you choose." }
     ]

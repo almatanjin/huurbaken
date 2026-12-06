@@ -10,7 +10,6 @@ import { routing } from '@/i18n/routing';
 import { SITE } from '@/lib/site';
 import Header from '@/components/Header';
 import SmoothScroll from '@/components/SmoothScroll';
-import CursorGlow from '@/components/CursorGlow';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -47,7 +46,6 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Header />
           <main id="main" tabIndex={-1} className="outline-none">{children}</main>
           <SmoothScroll />
-          <CursorGlow />
         </NextIntlClientProvider>
       </body>
     </html>

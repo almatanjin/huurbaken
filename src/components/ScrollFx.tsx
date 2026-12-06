@@ -54,12 +54,29 @@ export default function ScrollFx() {
           .to({}, { duration: 0.4 });
       });
 
-      // Hero frame opens from a notched inset to full width
+      // Hero: photo drifts as the frame scrolls away; the case card floats in on load
       const frame = document.querySelector('.hero-frame');
-      if (frame) gsap.fromTo(frame, { clipPath: 'inset(0% 0% 0% 0% round 28px)' }, {
-        clipPath: 'inset(0% 2% 0% 2% round 40px)', ease: 'none',
-        scrollTrigger: { trigger: frame, start: 'top 20%', end: 'bottom top', scrub: true }
-      });
+      if (frame) {
+        gsap.fromTo(frame.querySelector('.hero-photo img'), { scale: 1.04, yPercent: 0 }, {
+          scale: 1.12, yPercent: 4, ease: 'none', force3D: true,
+          scrollTrigger: { trigger: frame, start: 'top 30%', end: 'bottom top', scrub: 1.2 }
+        });
+        gsap.from(frame.querySelector('.hero-card'), { y: 24, opacity: 0, duration: 1, delay: 0.4, ease: E });
+
+        // The clip opens to the page padding as the frame's top rises to just under the header,
+        // holds there briefly, then closes again as it scrolls away. --t: 1 = inset, 0 = open.
+        // Only clip-path and the notch transforms change, so nothing is laid out again while scrolling.
+        const stage = frame.parentElement as HTMLElement;
+        const dock = () => (document.querySelector('header')?.getBoundingClientRect().height ?? 76) + 16;
+        gsap.fromTo(stage, { '--t': 1 }, {
+          '--t': 0, ease: 'sine.inOut',
+          scrollTrigger: { trigger: frame, start: 0, end: () => `top ${dock()}px`, scrub: 1.2, invalidateOnRefresh: true }
+        });
+        gsap.fromTo(stage, { '--t': 0 }, {
+          '--t': 1, ease: 'sine.inOut', immediateRender: false,
+          scrollTrigger: { trigger: frame, start: () => `top ${dock() - window.innerHeight * 0.12}px`, end: 'bottom 35%', scrub: 1.2, invalidateOnRefresh: true }
+        });
+      }
 
       // Generic reveals
       gsap.utils.toArray<HTMLElement>('[data-reveal="up"]').forEach((el) =>
@@ -117,6 +134,7 @@ export default function ScrollFx() {
       ctx.revert();
       root.style.removeProperty('--page-bg');
       root.style.removeProperty('--page-fg');
+      document.querySelector<HTMLElement>('.hero-stage')?.style.removeProperty('--t');
     };
   }, []);
   return null;

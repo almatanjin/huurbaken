@@ -20,12 +20,10 @@
     "line1": "Wij kopen verhuurd vastgoed.",
     "line2": "Uw huurders blijven.",
     "intro": "Huurbaken koopt woningen en panden direct van de eigenaar, met de huurcontracten erin. Binnen 48 uur een vast bod en een notarisdatum die u zelf kiest.",
-    "formTitle": "Vast bod binnen 48 uur",
-    "formNote": "Gratis · vrijblijvend",
-    "postcodeLabel": "Postcode + huisnummer",
-    "postcodePlaceholder": "1017 AB 24",
-    "start": "Start",
-    "sceneLabel": "Een appartementengebouw van pixels dat zichzelf opbouwt, met verlichte ramen"
+    "cardTitle": "Utrecht, 24 woningen",
+    "cardText": "Gekocht met alle huurcontracten erin. Bod binnen 48 uur, notaris na vijf weken.",
+    "cardCta": "Bekijk cases",
+    "photoAlt": "Sierlijke crèmekleurige appartementengevel met smeedijzeren balkons onder een diepblauwe lucht"
   },
   "friction": {
     "heading": "Een verhuurde woning verkopen, zonder het gedoe",
@@ -51,9 +49,33 @@
     "status": "Status",
     "completed": "Afgerond",
     "items": [
-      { "name": "Keizersgracht 214", "tags": "Grachtenpand · Amsterdam · 6 appartementen", "city": "Amsterdam-Centrum", "units": "6 verhuurde appartementen, 1 winkel", "offer": "€ 2,1 – 2,4 mln", "weeks": "4 weken", "image": "Grachtenpand aan de Keizersgracht in Amsterdam" },
-      { "name": "Blok West", "tags": "Appartementencomplex · Rotterdam · 18 woningen", "city": "Rotterdam-West", "units": "18 verhuurde appartementen", "offer": "€ 3,6 – 3,9 mln", "weeks": "6 weken", "image": "Appartementencomplex in Rotterdam-West" },
-      { "name": "Hofje Zuid", "tags": "Hofwoningen · Utrecht · 9 woningen", "city": "Utrecht-Zuid", "units": "9 verhuurde eengezinswoningen", "offer": "€ 2,7 – 2,9 mln", "weeks": "3 weken", "image": "Hofwoningen in Utrecht-Zuid" }
+      {
+        "name": "Keizersgracht 214",
+        "tags": "Grachtenpand · Amsterdam · 6 appartementen",
+        "city": "Amsterdam-Centrum",
+        "units": "6 verhuurde appartementen, 1 winkel",
+        "offer": "€ 2,1 – 2,4 mln",
+        "weeks": "4 weken",
+        "image": "Grachtenpand aan de Keizersgracht in Amsterdam"
+      },
+      {
+        "name": "Blok West",
+        "tags": "Appartementencomplex · Rotterdam · 18 woningen",
+        "city": "Rotterdam-West",
+        "units": "18 verhuurde appartementen",
+        "offer": "€ 3,6 – 3,9 mln",
+        "weeks": "6 weken",
+        "image": "Appartementencomplex in Rotterdam-West"
+      },
+      {
+        "name": "Hofje Zuid",
+        "tags": "Hofwoningen · Utrecht · 9 woningen",
+        "city": "Utrecht-Zuid",
+        "units": "9 verhuurde eengezinswoningen",
+        "offer": "€ 2,7 – 2,9 mln",
+        "weeks": "3 weken",
+        "image": "Hofwoningen in Utrecht-Zuid"
+      }
     ]
   },
   "why": {
@@ -76,10 +98,30 @@
     "step": "Stap",
     "open": "OPEN",
     "steps": [
-      { "title": "Waardebepaling", "meta": "Dag 1–2", "body": "Vertel ons over het pand. Een taxateur bekijkt de huurlijst, de contracten en de staat, meestal zonder uw huurders te bezoeken.", "alt": "Pixelicoon van een huis" },
-      { "title": "Vast bod", "meta": "Binnen 48 uur", "body": "Een schriftelijk bod met prijs, kosten en voorwaarden. Het verandert alleen als de gegevens die u gaf niet klopten.", "alt": "Pixelicoon van een hand die een bod doet" },
-      { "title": "Notaris", "meta": "2–6 weken", "body": "U kiest de datum. De notaris maakt de akte op, draagt de huurcontracten over en verrekent de borgsommen.", "alt": "Pixelicoon van een raket, voor een snelle overdracht" },
-      { "title": "Betaling", "meta": "Dag van overdracht", "body": "De volledige koopsom staat op de dag van overdracht op uw rekening. Elke huurder krijgt een persoonlijke brief van ons.", "alt": "Pixelicoon van een huissleutel" }
+      {
+        "title": "Waardebepaling",
+        "meta": "Dag 1–2",
+        "body": "Vertel ons over het pand. Een taxateur bekijkt de huurlijst, de contracten en de staat, meestal zonder uw huurders te bezoeken.",
+        "alt": "Pixelicoon van een huis"
+      },
+      {
+        "title": "Vast bod",
+        "meta": "Binnen 48 uur",
+        "body": "Een schriftelijk bod met prijs, kosten en voorwaarden. Het verandert alleen als de gegevens die u gaf niet klopten.",
+        "alt": "Pixelicoon van een hand die een bod doet"
+      },
+      {
+        "title": "Notaris",
+        "meta": "2–6 weken",
+        "body": "U kiest de datum. De notaris maakt de akte op, draagt de huurcontracten over en verrekent de borgsommen.",
+        "alt": "Pixelicoon van een raket, voor een snelle overdracht"
+      },
+      {
+        "title": "Betaling",
+        "meta": "Dag van overdracht",
+        "body": "De volledige koopsom staat op de dag van overdracht op uw rekening. Elke huurder krijgt een persoonlijke brief van ons.",
+        "alt": "Pixelicoon van een huissleutel"
+      }
     ]
   },
   "reviews": {
@@ -87,10 +129,22 @@
     "note": "Testdata · fictieve eigenaren",
     "rating": "5 van de 5",
     "items": [
-      { "q": "Mijn huurster woont er al elf jaar. Ze heeft geen enkele bezichtiging hoeven meemaken.", "n": "Marieke V.", "p": "Appartement, Utrecht" },
+      {
+        "q": "Mijn huurster woont er al elf jaar. Ze heeft geen enkele bezichtiging hoeven meemaken.",
+        "n": "Marieke V.",
+        "p": "Appartement, Utrecht"
+      },
       { "q": "Vier erfgenamen, één pand, één prijs. Twee dagen na ons gesprek lag het bod er.", "n": "Jeroen de B.", "p": "Pand, Haarlem" },
-      { "q": "Ik koos de notarisdatum rond mijn vakantie. De rest werd voor me geregeld.", "n": "Annelies K.", "p": "Twee woningen, Rotterdam" },
-      { "q": "De prijs bleef na de keuring gewoon staan. Alleen daarom was het het al waard.", "n": "Ruud S.", "p": "Appartement, Den Haag" }
+      {
+        "q": "Ik koos de notarisdatum rond mijn vakantie. De rest werd voor me geregeld.",
+        "n": "Annelies K.",
+        "p": "Twee woningen, Rotterdam"
+      },
+      {
+        "q": "De prijs bleef na de keuring gewoon staan. Alleen daarom was het het al waard.",
+        "n": "Ruud S.",
+        "p": "Appartement, Den Haag"
+      }
     ]
   },
   "faq": {
@@ -98,11 +152,26 @@
     "title": "Vragen die eigenaren ons stellen",
     "intro": "Staat uw vraag er niet bij? Bel of app ons. U krijgt een echt mens, meestal binnen het uur.",
     "items": [
-      { "q": "Moeten mijn huurders vertrekken?", "a": "Nee. Wij nemen elk huurcontract over zoals het is: zelfde huur, zelfde voorwaarden, zelfde einddatum." },
-      { "q": "Hoe bepalen jullie de prijs?", "a": "Wij kijken naar de huurinkomsten, de contracten, de staat en recente verkopen in de buurt. U krijgt de volledige berekening bij het bod." },
-      { "q": "Zit ik vast aan het bod?", "a": "Nee. Het bod bindt ons, niet u. U beslist zelf of u het accepteert, en nee zeggen kost u niets." },
-      { "q": "Kopen jullie ook panden met achterstallig onderhoud?", "a": "Ja. Een verouderde keuken, vocht, achterstallig onderhoud: wij nemen het mee in de prijs en kopen het pand zoals het is." },
-      { "q": "Wie betaalt de notaris en de overdrachtskosten?", "a": "Dat doen wij. De prijs in het bod is het bedrag dat u op de dag van overdracht ontvangt." },
+      {
+        "q": "Moeten mijn huurders vertrekken?",
+        "a": "Nee. Wij nemen elk huurcontract over zoals het is: zelfde huur, zelfde voorwaarden, zelfde einddatum."
+      },
+      {
+        "q": "Hoe bepalen jullie de prijs?",
+        "a": "Wij kijken naar de huurinkomsten, de contracten, de staat en recente verkopen in de buurt. U krijgt de volledige berekening bij het bod."
+      },
+      {
+        "q": "Zit ik vast aan het bod?",
+        "a": "Nee. Het bod bindt ons, niet u. U beslist zelf of u het accepteert, en nee zeggen kost u niets."
+      },
+      {
+        "q": "Kopen jullie ook panden met achterstallig onderhoud?",
+        "a": "Ja. Een verouderde keuken, vocht, achterstallig onderhoud: wij nemen het mee in de prijs en kopen het pand zoals het is."
+      },
+      {
+        "q": "Wie betaalt de notaris en de overdrachtskosten?",
+        "a": "Dat doen wij. De prijs in het bod is het bedrag dat u op de dag van overdracht ontvangt."
+      },
       { "q": "Hoe snel kan de verkoop rond zijn?", "a": "Meestal 2 tot 6 weken nadat u akkoord geeft, op een datum die u kiest." }
     ]
   },
