@@ -23,8 +23,9 @@ export default function ScrollFx() {
         if (!sec) return;
         const q = gsap.utils.selector(sec);
         gsap.set(q('.fw'), { opacity: 0.12 });
-        gsap.set(q('.draw'), { strokeDasharray: 1, strokeDashoffset: 1 });
-        gsap.set(q('.prog'), { strokeDasharray: 1, strokeDashoffset: 1 });
+        // SVG attributes, not CSS: the CSS stroke-dashoffset came back as "1px" and jumped instead of easing.
+        gsap.set(q('.draw'), { attr: { 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
+        gsap.set(q('.prog'), { attr: { 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
         gsap.set(q('.hatch, .dim'), { opacity: 0 });
         gsap.set(q('.win'), { opacity: 0 });
         gsap.set(q('.cp'), { fill: '#FFFFFF', scale: 0.6, transformOrigin: '50% 50%' });
@@ -33,18 +34,24 @@ export default function ScrollFx() {
         gsap.set(q('.fbg'), { opacity: 0 });
         gsap.set(q('.pop2'), { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' });
         gsap.set(q('.tag'), { rotation: -18 });
-        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: '+=2600', scrub: 0.8, pin: true, anticipatePin: 1 } });
-        tl.to(q('.fw'), { opacity: 1, stagger: 0.08, duration: 0.6 })
-          .to(q('.fbg'), { opacity: 1, duration: 0.5 }, '<')
-          .to(q('.draw'), { strokeDashoffset: 0, duration: 1.4, stagger: 0.012, ease: 'power1.inOut' }, '<0.1')
-          .to(q('.hatch'), { opacity: 1, duration: 0.5 }, '-=0.5')
-          .to(q('.dim'), { opacity: 1, duration: 0.5 }, '<');
+        // Intro, once the section is pinned at the top: the headline colours in word by word and the drawing
+        // draws itself over exactly the same stretch, so both start and finish together.
+        const intro = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
+          .to(q('.fw'), { opacity: 1, duration: 0.4, stagger: { amount: 1.1 } }, 0)
+          .to(q('.fbg'), { opacity: 1, duration: 0.3 }, 0)
+          .to(q('.draw'), { attr: { 'stroke-dashoffset': 0 }, duration: 0.45, stagger: { amount: 1.05 } }, 0)
+          .to(q('.hatch'), { opacity: 1, duration: 0.35 }, 1.15)
+          .to(q('.dim'), { opacity: 1, duration: 0.35 }, 1.15);
+        // Pinned: first the intro (its progress eased in, so the drawing starts gently), then the four rows
+        // play out while the section holds still.
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: '+=2900', scrub: 1, pin: true, anticipatePin: 1 } });
+        tl.to(intro, { progress: 1, ease: 'power1.in', duration: 1.8 }, 0);
         q('.frow').forEach((row, i) => {
           const at = `s${i}`;
           tl.addLabel(at)
             .to(row.querySelector('.fold'), { color: '#8A8A85', duration: 0.3 }, at)
             .to(row.querySelector('.fnew'), { opacity: 1, y: 0, duration: 0.4 }, `${at}+=0.15`)
-            .to(q('.prog'), { strokeDashoffset: 1 - (i + 1) / 4, duration: 0.5 }, at)
+            .to(q('.prog'), { attr: { 'stroke-dashoffset': 1 - (i + 1) / 4 }, duration: 0.5 }, at)
             .to(q('.cp')[i], { fill: '#EB6A2C', scale: 1, duration: 0.3, ease: 'back.out(3)' }, `${at}+=0.35`)
             .to(q(`.w${i}`), { opacity: 1, duration: 0.25, stagger: 0.06 }, `${at}+=0.3`);
           if (i === 2) tl.to(q('.tag'), { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2)' }, `${at}+=0.2`);
