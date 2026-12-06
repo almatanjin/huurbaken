@@ -1,0 +1,123 @@
+'use client';
+
+import { useEffect } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+/**
+ * All scroll-driven animation for the home page, in one place.
+ * Content is fully visible without JavaScript; GSAP only adds motion on top.
+ */
+export default function ScrollFx() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const root = document.documentElement;
+    const mm = gsap.matchMedia();
+    const E = 'power3.out';
+
+    const ctx = gsap.context(() => {
+      // Friction: pinned, scrubbed story (desktop and tablet in landscape)
+      mm.add('(min-width: 900px)', () => {
+        const sec = document.getElementById('friction');
+        if (!sec) return;
+        const q = gsap.utils.selector(sec);
+        gsap.set(q('.fw'), { opacity: 0.12 });
+        gsap.set(q('.draw'), { strokeDasharray: 1, strokeDashoffset: 1 });
+        gsap.set(q('.prog'), { strokeDasharray: 1, strokeDashoffset: 1 });
+        gsap.set(q('.hatch, .dim'), { opacity: 0 });
+        gsap.set(q('.win'), { opacity: 0 });
+        gsap.set(q('.cp'), { fill: '#FFFFFF', scale: 0.6, transformOrigin: '50% 50%' });
+        gsap.set(q('.fnew'), { opacity: 0, y: 16 });
+        gsap.set(q('.fold'), { color: '#1D1D1F' });
+        gsap.set(q('.fbg'), { opacity: 0 });
+        gsap.set(q('.pop2'), { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' });
+        gsap.set(q('.tag'), { rotation: -18 });
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: '+=2600', scrub: 0.8, pin: true, anticipatePin: 1 } });
+        tl.to(q('.fw'), { opacity: 1, stagger: 0.08, duration: 0.6 })
+          .to(q('.fbg'), { opacity: 1, duration: 0.5 }, '<')
+          .to(q('.draw'), { strokeDashoffset: 0, duration: 1.4, stagger: 0.012, ease: 'power1.inOut' }, '<0.1')
+          .to(q('.hatch'), { opacity: 1, duration: 0.5 }, '-=0.5')
+          .to(q('.dim'), { opacity: 1, duration: 0.5 }, '<');
+        q('.frow').forEach((row, i) => {
+          const at = `s${i}`;
+          tl.addLabel(at)
+            .to(row.querySelector('.fold'), { color: '#8A8A85', duration: 0.3 }, at)
+            .to(row.querySelector('.fnew'), { opacity: 1, y: 0, duration: 0.4 }, `${at}+=0.15`)
+            .to(q('.prog'), { strokeDashoffset: 1 - (i + 1) / 4, duration: 0.5 }, at)
+            .to(q('.cp')[i], { fill: '#EB6A2C', scale: 1, duration: 0.3, ease: 'back.out(3)' }, `${at}+=0.35`)
+            .to(q(`.w${i}`), { opacity: 1, duration: 0.25, stagger: 0.06 }, `${at}+=0.3`);
+          if (i === 2) tl.to(q('.tag'), { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2)' }, `${at}+=0.2`);
+        });
+        tl.to(q('.kk'), { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' })
+          .to(q('.badge'), { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, '<0.1')
+          .to({}, { duration: 0.4 });
+      });
+
+      // Hero frame opens from a notched inset to full width
+      const frame = document.querySelector('.hero-frame');
+      if (frame) gsap.fromTo(frame, { clipPath: 'inset(0% 0% 0% 0% round 28px)' }, {
+        clipPath: 'inset(0% 2% 0% 2% round 40px)', ease: 'none',
+        scrollTrigger: { trigger: frame, start: 'top 20%', end: 'bottom top', scrub: true }
+      });
+
+      // Generic reveals
+      gsap.utils.toArray<HTMLElement>('[data-reveal="up"]').forEach((el) =>
+        gsap.from(el, { y: 50, opacity: 0, duration: 1, ease: E, scrollTrigger: { trigger: el, start: 'top 88%' } }));
+      gsap.utils.toArray<HTMLElement>('[data-reveal-group="up"]').forEach((group) =>
+        gsap.from(group.children, { y: 50, opacity: 0, duration: 0.9, stagger: 0.09, ease: E, scrollTrigger: { trigger: group, start: 'top 85%' } }));
+      gsap.utils.toArray<SVGElement>('.why-dots').forEach((svg) =>
+        gsap.from(svg.querySelectorAll('circle'), { scale: 0, transformOrigin: '50% 50%', duration: 0.4, stagger: 0.03, ease: 'back.out(3)', scrollTrigger: { trigger: svg, start: 'top 85%' } }));
+
+      // Case cards: each new card slides over the last, which shrinks back
+      const cards = gsap.utils.toArray<HTMLElement>('.case-card');
+      cards.forEach((card, i) => {
+        gsap.from(card.querySelector('.case-info'), { x: 80, opacity: 0, duration: 1, ease: E, scrollTrigger: { trigger: card, start: 'top 70%' } });
+        const next = cards[i + 1];
+        if (next) gsap.to(card, { scale: 0.94, filter: 'brightness(0.93)', ease: 'none', scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true } });
+      });
+
+      // Photo band: lines rise, photo eases in
+      const band = document.querySelector('.band');
+      if (band) {
+        gsap.from(band.querySelectorAll('.band-line > span'), { yPercent: 105, duration: 1, stagger: 0.1, ease: 'power4.out', scrollTrigger: { trigger: band, start: 'top 70%' } });
+        gsap.fromTo(band, { scale: 0.94 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 30%', scrub: true } });
+      }
+
+      // Reviews: the whole page fades to matte black and back
+      const dark = document.querySelector('[data-dark-section]');
+      if (dark) {
+        gsap.timeline({ scrollTrigger: { trigger: dark, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
+          .to(root, { '--page-bg': '#1D1D1F', '--page-fg': '#F7F6F2', duration: 1, ease: 'sine.inOut' })
+          .to(root, { duration: 0.6 })
+          .to(root, { '--page-bg': '#F7F6F2', '--page-fg': '#1D1D1F', duration: 1, ease: 'sine.inOut' });
+      }
+
+      // FAQ
+      if (document.getElementById('faq')) {
+        gsap.from('#faq [data-faq-item]', { y: 48, opacity: 0, clipPath: 'inset(0% 0% 100% 0%)', stagger: 0.08, duration: 0.9, ease: E, scrollTrigger: { trigger: '#faq', start: 'top 70%' } });
+        gsap.fromTo('#faq .faq-line', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '#faq', start: 'top 60%', end: 'bottom 75%', scrub: 0.6 } });
+      }
+
+      // Offer form
+      if (document.getElementById('offer')) {
+        const st = { trigger: '#offer', start: 'top 80%' };
+        gsap.from('#offer .cf-wrap', { y: 80, scale: 0.94, opacity: 0, duration: 1.1, ease: E, scrollTrigger: st });
+        gsap.from('#offer .cf-left > *', { y: 30, opacity: 0, stagger: 0.07, duration: 0.8, ease: E, delay: 0.2, scrollTrigger: st });
+        gsap.from('#offer .cf-card', { y: 90, rotation: 2, opacity: 0, duration: 1.1, ease: E, delay: 0.25, scrollTrigger: st });
+      }
+    });
+
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    window.addEventListener('load', refresh);
+    return () => {
+      window.removeEventListener('load', refresh);
+      mm.revert();
+      ctx.revert();
+      root.style.removeProperty('--page-bg');
+      root.style.removeProperty('--page-fg');
+    };
+  }, []);
+  return null;
+}

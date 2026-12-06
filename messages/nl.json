@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "title": "Huurbaken | Wij kopen uw verhuurde woning, de huurders blijven",
+    "description": "Verkoop uw verhuurde woning of pand direct aan Huurbaken. Binnen 48 uur een vast bod, huurcontracten ongewijzigd overgenomen en een notarisdatum die u kiest.",
+    "ogAlt": "Huurbaken: wij kopen verhuurd vastgoed, uw huurders blijven"
+  },
+  "nav": {
+    "skip": "Naar de inhoud",
+    "home": "Huurbaken home",
+    "menuOpen": "Menu openen",
+    "menuClose": "Menu sluiten",
+    "menu": "Menu",
+    "language": "Taal",
+    "links": ["Hoe het werkt", "Wat wij kopen", "Waarom Huurbaken", "Ervaringen", "Veelgestelde vragen", "Vraag een bod aan"],
+    "contact": "Contact",
+    "office": "Kantoor",
+    "getOffer": "Vraag een bod aan"
+  },
+  "hero": {
+    "line1": "Wij kopen verhuurd vastgoed.",
+    "line2": "Uw huurders blijven.",
+    "intro": "Huurbaken koopt woningen en panden direct van de eigenaar, met de huurcontracten erin. Binnen 48 uur een vast bod en een notarisdatum die u zelf kiest.",
+    "formTitle": "Vast bod binnen 48 uur",
+    "formNote": "Gratis · vrijblijvend",
+    "postcodeLabel": "Postcode + huisnummer",
+    "postcodePlaceholder": "1017 AB 24",
+    "start": "Start",
+    "sceneLabel": "Een appartementengebouw van pixels dat zichzelf opbouwt, met verlichte ramen"
+  },
+  "friction": {
+    "heading": "Een verhuurde woning verkopen, zonder het gedoe",
+    "rows": [
+      { "old": "Bezichtigingen met uw huurders", "new": "Eén kort bezoek, afgestemd op hen" },
+      { "old": "Kopers die op het laatste moment afhaken", "new": "Eén vaste koper: wij" },
+      { "old": "Een lager bod na de keuring", "new": "Binnen 48 uur een vast, schriftelijk bod" },
+      { "old": "Drie tot zes maanden wachten", "new": "Binnen 2 tot 6 weken bij de notaris" }
+    ],
+    "track": ["1 bezoek", "1 koper", "vaste prijs", "2–6 weken"],
+    "tag": "€ 2,4 mln vast",
+    "badge": "Verkocht · huurders bleven",
+    "drawingLabel": "Bouwtekening van een appartementengebouw: elk weggenomen bezwaar laat meer ramen oplichten",
+    "caption": "GEVEL A · 1:200"
+  },
+  "cases": {
+    "title": "Panden die wij onlangs kochten",
+    "note": "Testdata · fictieve voorbeelden",
+    "caseLabel": "Huurbaken-aankoop",
+    "tenantsStayed": "Huurders bleven",
+    "offerMade": "Ons bod",
+    "transfer": "Overdracht",
+    "status": "Status",
+    "completed": "Afgerond",
+    "items": [
+      { "name": "Keizersgracht 214", "tags": "Grachtenpand · Amsterdam · 6 appartementen", "city": "Amsterdam-Centrum", "units": "6 verhuurde appartementen, 1 winkel", "offer": "€ 2,1 – 2,4 mln", "weeks": "4 weken", "image": "Grachtenpand aan de Keizersgracht in Amsterdam" },
+      { "name": "Blok West", "tags": "Appartementencomplex · Rotterdam · 18 woningen", "city": "Rotterdam-West", "units": "18 verhuurde appartementen", "offer": "€ 3,6 – 3,9 mln", "weeks": "6 weken", "image": "Appartementencomplex in Rotterdam-West" },
+      { "name": "Hofje Zuid", "tags": "Hofwoningen · Utrecht · 9 woningen", "city": "Utrecht-Zuid", "units": "9 verhuurde eengezinswoningen", "offer": "€ 2,7 – 2,9 mln", "weeks": "3 weken", "image": "Hofwoningen in Utrecht-Zuid" }
+    ]
+  },
+  "why": {
+    "title": "Zekerheid en een eerlijke prijs",
+    "items": [
+      { "title": "Huurders blijven", "text": "Zelfde huur, zelfde voorwaarden, een persoonlijke brief aan elke huurder." },
+      { "title": "Vast bod", "text": "Binnen 48 uur een schriftelijke prijs die na de keuring niet daalt." },
+      { "title": "Geen bezichtigingen", "text": "Hooguit één kort bezoek, afgestemd op uw huurder." },
+      { "title": "U kiest de datum", "text": "Overdracht bij de notaris binnen 2 tot 6 weken, of later als u wilt." }
+    ]
+  },
+  "band": {
+    "line1": "Verkoop met",
+    "line2": "uw huurders erin",
+    "call": "Bel ons",
+    "offer": "Vraag een bod aan"
+  },
+  "journey": {
+    "title": "Zo verloopt de verkoop",
+    "step": "Stap",
+    "open": "OPEN",
+    "steps": [
+      { "title": "Waardebepaling", "meta": "Dag 1–2", "body": "Vertel ons over het pand. Een taxateur bekijkt de huurlijst, de contracten en de staat, meestal zonder uw huurders te bezoeken.", "alt": "Pixelicoon van een huis" },
+      { "title": "Vast bod", "meta": "Binnen 48 uur", "body": "Een schriftelijk bod met prijs, kosten en voorwaarden. Het verandert alleen als de gegevens die u gaf niet klopten.", "alt": "Pixelicoon van een hand die een bod doet" },
+      { "title": "Notaris", "meta": "2–6 weken", "body": "U kiest de datum. De notaris maakt de akte op, draagt de huurcontracten over en verrekent de borgsommen.", "alt": "Pixelicoon van een raket, voor een snelle overdracht" },
+      { "title": "Betaling", "meta": "Dag van overdracht", "body": "De volledige koopsom staat op de dag van overdracht op uw rekening. Elke huurder krijgt een persoonlijke brief van ons.", "alt": "Pixelicoon van een huissleutel" }
+    ]
+  },
+  "reviews": {
+    "title": "Vertrouwd door eigenaren in heel Nederland",
+    "note": "Testdata · fictieve eigenaren",
+    "rating": "5 van de 5",
+    "items": [
+      { "q": "Mijn huurster woont er al elf jaar. Ze heeft geen enkele bezichtiging hoeven meemaken.", "n": "Marieke V.", "p": "Appartement, Utrecht" },
+      { "q": "Vier erfgenamen, één pand, één prijs. Twee dagen na ons gesprek lag het bod er.", "n": "Jeroen de B.", "p": "Pand, Haarlem" },
+      { "q": "Ik koos de notarisdatum rond mijn vakantie. De rest werd voor me geregeld.", "n": "Annelies K.", "p": "Twee woningen, Rotterdam" },
+      { "q": "De prijs bleef na de keuring gewoon staan. Alleen daarom was het het al waard.", "n": "Ruud S.", "p": "Appartement, Den Haag" }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ · 06 VRAGEN",
+    "title": "Vragen die eigenaren ons stellen",
+    "intro": "Staat uw vraag er niet bij? Bel of app ons. U krijgt een echt mens, meestal binnen het uur.",
+    "items": [
+      { "q": "Moeten mijn huurders vertrekken?", "a": "Nee. Wij nemen elk huurcontract over zoals het is: zelfde huur, zelfde voorwaarden, zelfde einddatum." },
+      { "q": "Hoe bepalen jullie de prijs?", "a": "Wij kijken naar de huurinkomsten, de contracten, de staat en recente verkopen in de buurt. U krijgt de volledige berekening bij het bod." },
+      { "q": "Zit ik vast aan het bod?", "a": "Nee. Het bod bindt ons, niet u. U beslist zelf of u het accepteert, en nee zeggen kost u niets." },
+      { "q": "Kopen jullie ook panden met achterstallig onderhoud?", "a": "Ja. Een verouderde keuken, vocht, achterstallig onderhoud: wij nemen het mee in de prijs en kopen het pand zoals het is." },
+      { "q": "Wie betaalt de notaris en de overdrachtskosten?", "a": "Dat doen wij. De prijs in het bod is het bedrag dat u op de dag van overdracht ontvangt." },
+      { "q": "Hoe snel kan de verkoop rond zijn?", "a": "Meestal 2 tot 6 weken nadat u akkoord geeft, op een datum die u kiest." }
+    ]
+  },
+  "form": {
+    "eyebrow": "VRAAG UW BOD AAN",
+    "title": "Vertel ons over het pand",
+    "intro": "Vier korte stappen, ongeveer twee minuten. Binnen één werkdag bellen wij u met een eerste indicatie.",
+    "assurance": "Gratis en vrijblijvend · Uw gegevens blijven bij ons",
+    "steps": ["Het pand", "Verhuur", "Staat", "Uw gegevens"],
+    "stepOf": "Stap {step} van 4",
+    "next": "Volgende: {name}",
+    "back": "Terug",
+    "submit": "Vraag mijn bod aan",
+    "sending": "Bezig met verzenden…",
+    "propertyType": "Soort pand",
+    "types": ["Verhuurde woning", "Heel pand", "Portefeuille", "Gemengd gebruik"],
+    "postcode": "Postcode",
+    "houseNumber": "Huisnummer",
+    "units": "Aantal eenheden",
+    "rent": "Totale huur per maand (€)",
+    "tenants": "Aantal huurders",
+    "leaseType": "Soort huurcontract",
+    "leaseOptions": ["Onbepaalde tijd", "Bepaalde tijd", "Een mix van beide"],
+    "rentType": "Soort huur",
+    "rentOptions": ["Sociale / gereguleerde huur", "Middenhuur", "Vrije sector", "Weet ik niet"],
+    "condition": "Algemene staat",
+    "conditions": ["Goed", "Moet gemoderniseerd", "Moet gerenoveerd", "Weet ik niet"],
+    "notes": "Is er iets wat wij moeten weten? (optioneel)",
+    "notesPlaceholder": "Dak vervangen in 2019, keuken is nog origineel…",
+    "name": "Volledige naam",
+    "email": "E-mailadres",
+    "phone": "Telefoonnummer",
+    "consent": "Huurbaken mag contact met mij opnemen over dit pand. Dit is een demo: alleen testgegevens.",
+    "errors": {
+      "required": "Vul dit veld in.",
+      "postcode": "Gebruik een Nederlandse postcode, zoals 1017 AB.",
+      "number": "Gebruik een getal.",
+      "email": "Gebruik een geldig e-mailadres.",
+      "phone": "Gebruik een geldig telefoonnummer.",
+      "consent": "Geef toestemming om contact met u op te nemen.",
+      "server": "Er ging iets mis. Probeer het opnieuw of bel ons."
+    },
+    "thanks": "Dank u wel",
+    "thanksText": "Wij hebben uw gegevens ontvangen en bellen u binnen één werkdag.",
+    "again": "Opnieuw beginnen"
+  },
+  "footer": {
+    "country": "Nederland",
+    "address": "Herengracht [00], 1017 [XX]\nAmsterdam, Nederland",
+    "contact": "Contact",
+    "links": ["Hoe het werkt", "Wat wij kopen", "Waarom wij", "Vraag een bod aan", "Veelgestelde vragen", "Privacy"],
+    "rights": "© {year} Huurbaken · KvK [00000000] · Fictief bedrijf, alleen testdata",
+    "otherLanguage": "English"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "updated": "Laatst bijgewerkt: 6 december 2026",
+    "body": [
+      "Huurbaken is een fictief bedrijf. Deze website is een demo en verwerkt alleen testgegevens.",
+      "Als u het formulier verstuurt, gebruiken wij uw gegevens alleen om contact met u op te nemen over uw pand. Wij delen ze niet met derden.",
+      "U kunt ons altijd vragen uw gegevens in te zien of te verwijderen via info@huurbaken.nl."
+    ],
+    "back": "Terug naar de homepage"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "text": "Deze pagina bestaat niet, of is verplaatst.",
+    "home": "Naar de homepage"
+  }
+}

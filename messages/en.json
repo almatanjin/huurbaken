@@ -1,0 +1,175 @@
+{
+  "meta": {
+    "title": "Huurbaken | We buy rented property, your tenants stay",
+    "description": "Sell your rented home or building directly to Huurbaken. A fixed offer within 48 hours, leases taken over unchanged and a notary date you choose.",
+    "ogAlt": "Huurbaken: we buy rented property, your tenants stay"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "home": "Huurbaken home",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "menu": "Menu",
+    "language": "Language",
+    "links": ["How it works", "What we buy", "Why Huurbaken", "Reviews", "FAQ", "Get an offer"],
+    "contact": "Contact",
+    "office": "Office",
+    "getOffer": "Get an offer"
+  },
+  "hero": {
+    "line1": "We buy rented property.",
+    "line2": "Your tenants stay.",
+    "intro": "Huurbaken buys homes and buildings directly from their owners, with the leases in place. A fixed offer within 48 hours and a notary date you choose.",
+    "formTitle": "Fixed offer in 48 hours",
+    "formNote": "Free · non-binding",
+    "postcodeLabel": "Postcode + house number",
+    "postcodePlaceholder": "1017 AB 24",
+    "start": "Start",
+    "sceneLabel": "A pixel apartment building assembling itself, with lit windows"
+  },
+  "friction": {
+    "heading": "Selling a rented home, without the usual friction",
+    "rows": [
+      { "old": "Viewings with your tenants", "new": "One short visit, planned around them" },
+      { "old": "Buyers pulling out at the last minute", "new": "One committed buyer: us" },
+      { "old": "A price drop after inspection", "new": "A fixed written offer in 48 hours" },
+      { "old": "Three to six months of waiting", "new": "At the notary in 2 to 6 weeks" }
+    ],
+    "track": ["1 visit", "1 buyer", "fixed price", "2–6 weeks"],
+    "tag": "€ 2.4M fixed",
+    "badge": "Sold · tenants stayed",
+    "drawingLabel": "Architectural drawing of an apartment building: each friction removed lights more windows",
+    "caption": "ELEVATION A · 1:200"
+  },
+  "cases": {
+    "title": "Properties we recently bought",
+    "note": "Test data · fictional cases",
+    "caseLabel": "Huurbaken case",
+    "tenantsStayed": "Tenants stayed",
+    "offerMade": "Offer made",
+    "transfer": "Transfer",
+    "status": "Status",
+    "completed": "Completed",
+    "items": [
+      { "name": "Keizersgracht 214", "tags": "Canal house · Amsterdam · 6 apartments", "city": "Amsterdam-Centrum", "units": "6 rented apartments, 1 shop", "offer": "€2.1M – €2.4M", "weeks": "4 weeks", "image": "Canal house on the Keizersgracht in Amsterdam" },
+      { "name": "Blok West", "tags": "Apartment block · Rotterdam · 18 units", "city": "Rotterdam-West", "units": "18 rented apartments", "offer": "€3.6M – €3.9M", "weeks": "6 weeks", "image": "Apartment block in Rotterdam-West" },
+      { "name": "Hofje Zuid", "tags": "Courtyard homes · Utrecht · 9 units", "city": "Utrecht-Zuid", "units": "9 rented family homes", "offer": "€2.7M – €2.9M", "weeks": "3 weeks", "image": "Courtyard homes in Utrecht-Zuid" }
+    ]
+  },
+  "why": {
+    "title": "Where certainty meets a fair price",
+    "items": [
+      { "title": "Tenants stay", "text": "Same rent, same terms, a personal letter to every tenant." },
+      { "title": "Fixed offer", "text": "A written price in 48 hours that does not drop after inspection." },
+      { "title": "No viewings", "text": "At most one short visit, planned around your tenant." },
+      { "title": "You pick the date", "text": "Transfer at the notary in 2 to 6 weeks, or later if you prefer." }
+    ]
+  },
+  "band": {
+    "line1": "Sell with your",
+    "line2": "tenants in place",
+    "call": "Call us",
+    "offer": "Get an offer"
+  },
+  "journey": {
+    "title": "The journey of selling",
+    "step": "Step",
+    "open": "OPEN",
+    "steps": [
+      { "title": "Valuation", "meta": "Day 1–2", "body": "Tell us about the property. A valuer reviews the rent roll, leases and condition, usually without visiting your tenants.", "alt": "Pixel icon of a house" },
+      { "title": "Fixed offer", "meta": "Within 48 hours", "body": "A written offer with the price, costs and conditions. It only changes if the facts you gave were wrong.", "alt": "Pixel icon of a hand making an offer" },
+      { "title": "Notary", "meta": "2–6 weeks", "body": "You choose the date. The notary prepares the deed, transfers the leases and settles the deposits.", "alt": "Pixel icon of a rocket, for a fast transfer" },
+      { "title": "Payment", "meta": "Transfer day", "body": "The full price is paid on the transfer day. Every tenant gets a personal letter from us.", "alt": "Pixel icon of a house key" }
+    ]
+  },
+  "reviews": {
+    "title": "Trusted by owners across the Netherlands",
+    "note": "Test data · fictional owners",
+    "rating": "5 out of 5",
+    "items": [
+      { "q": "My tenant has lived there for eleven years. She never had to deal with a single viewing.", "n": "Marieke V.", "p": "Flat, Utrecht" },
+      { "q": "Four heirs, one building, one price. The offer was on the table two days after our call.", "n": "Jeroen de B.", "p": "Building, Haarlem" },
+      { "q": "I picked the notary date around my holiday. Everything else was handled for me.", "n": "Annelies K.", "p": "Two homes, Rotterdam" },
+      { "q": "The price did not move after the inspection. That alone made it worth it.", "n": "Ruud S.", "p": "Apartment, The Hague" }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ · 06 QUESTIONS",
+    "title": "Questions owners ask us",
+    "intro": "Not listed? Call or message us. A real person answers, usually within the hour.",
+    "items": [
+      { "q": "Do my tenants have to leave?", "a": "No. We take over every lease exactly as it is: same rent, same terms, same end date." },
+      { "q": "How do you set the price?", "a": "We look at the rent roll, the lease terms, the condition and recent sales nearby. You get the full calculation with the offer." },
+      { "q": "Is the offer binding for me?", "a": "No. The offer binds us, not you. You decide whether to accept, and saying no costs you nothing." },
+      { "q": "Do you buy properties that need repairs?", "a": "Yes. Outdated kitchens, damp, overdue maintenance: we price it in and buy the property as it is." },
+      { "q": "Who pays the notary and transfer costs?", "a": "We do. The price in the offer is the amount you receive on transfer day." },
+      { "q": "How fast can the sale close?", "a": "Usually 2 to 6 weeks after you accept, on a date you choose." }
+    ]
+  },
+  "form": {
+    "eyebrow": "GET YOUR OFFER",
+    "title": "Tell us about the property",
+    "intro": "Four short steps, about two minutes. We call you back within one working day with a first indication.",
+    "assurance": "Free and non-binding · Your details stay with us",
+    "steps": ["The property", "Tenancy", "Condition", "Your details"],
+    "stepOf": "Step {step} of 4",
+    "next": "Next: {name}",
+    "back": "Back",
+    "submit": "Request my offer",
+    "sending": "Sending…",
+    "propertyType": "Property type",
+    "types": ["Rented home", "Whole building", "Portfolio", "Mixed-use"],
+    "postcode": "Postcode",
+    "houseNumber": "House number",
+    "units": "Units",
+    "rent": "Total monthly rent (€)",
+    "tenants": "Number of tenants",
+    "leaseType": "Type of lease",
+    "leaseOptions": ["Indefinite term", "Fixed term", "A mix of both"],
+    "rentType": "Type of rent",
+    "rentOptions": ["Social / regulated rent", "Mid-market rent", "Free-sector rent", "Not sure"],
+    "condition": "Overall condition",
+    "conditions": ["Good", "Needs updating", "Needs renovation", "Not sure"],
+    "notes": "Anything we should know? (optional)",
+    "notesPlaceholder": "Roof replaced in 2019, kitchen is original…",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "consent": "Huurbaken may contact me about this property. This is a demo: test data only.",
+    "errors": {
+      "required": "Please fill this in.",
+      "postcode": "Use a Dutch postcode, like 1017 AB.",
+      "number": "Use a number.",
+      "email": "Use a valid email address.",
+      "phone": "Use a valid phone number.",
+      "consent": "Please give permission to contact you.",
+      "server": "Something went wrong. Please try again or call us."
+    },
+    "thanks": "Thank you",
+    "thanksText": "We received your details and will call you within one working day.",
+    "again": "Start again"
+  },
+  "footer": {
+    "country": "Netherlands",
+    "address": "Herengracht [00], 1017 [XX]\nAmsterdam, Netherlands",
+    "contact": "Contact",
+    "links": ["How it works", "What we buy", "Why us", "Get an offer", "FAQ", "Privacy"],
+    "rights": "© {year} Huurbaken · KvK [00000000] · Fictional company, test data only",
+    "otherLanguage": "Nederlands"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "updated": "Last updated: 6 December 2026",
+    "body": [
+      "Huurbaken is a fictional company. This website is a demo and only processes test data.",
+      "When you send the offer form, we use your details only to contact you about your property. We do not share them with third parties.",
+      "You can ask us to see or delete your details at any time by emailing info@huurbaken.nl."
+    ],
+    "back": "Back to the home page"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist, or it moved.",
+    "home": "Go to the home page"
+  }
+}
