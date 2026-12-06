@@ -11,14 +11,14 @@ import { otherLocale, type Locale } from '@/lib/locale';
 
 const LINK_TARGETS = ['/#how', '/#cases', '/#why', '/#offer', '/#faq', '/privacy'];
 const WORD = 'huurbaken';
-// The header's house mark, as one path so it can be drawn as a line before it fills in
-const MARK = 'M6 44V20L24 5l18 15v24H6zM14 22v18h5v-6h10v6h5V22h-5v8H19v-8h-5zM21.5 11h5v5h-5z';
+// Outline of the new mark (the 7-wide roof stroke and the beacon dot), drawn as a line before the mark fills in
+const MARK_LINE = 'M2.4 27.65 24 3.78l21.6 23.87-5.2 4.7L24 14.22 7.6 32.35zM18.8 36a5.2 5.2 0 1 0 10.4 0 5.2 5.2 0 1 0-10.4 0z';
 
 type LenisLike = { scrollTo: (t: number, o?: object) => void };
 
 /**
  * Footer: a call to action, menu and contact columns, then the big wordmark across the bottom.
- * Micro animations (GSAP): columns rise in, the hairline draws, the house mark draws as a line and fills,
+ * Micro animations (GSAP): columns rise in, the hairline draws, the mark draws as a line and fills,
  * the letters rise one by one and hop when the pointer passes, and the back-to-top ring tracks page progress.
  */
 export default function Footer() {
@@ -136,8 +136,11 @@ export default function Footer() {
           {/* Big logo: mark + wordmark spread edge to edge along the bottom */}
           <div aria-label={SITE.name} role="img" className="ft-word flex items-end gap-[0.06em] pb-4 pt-2 font-display text-[min(16.5vw,264px)] font-medium leading-[0.8] tracking-[-0.04em] text-ink sm:pb-6">
             <svg viewBox="0 0 48 48" aria-hidden className="mb-[0.02em] h-[0.74em] w-[0.74em] flex-none overflow-visible">
-              <path className="ft-mark-fill" d={MARK} fill="currentColor" fillRule="evenodd" />
-              <path className="ft-mark-line" d={MARK} fill="none" stroke="var(--color-orange)" strokeWidth="0.9" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset="0" opacity="0" />
+              <g className="ft-mark-fill">
+                <path d="M5 30 24 9l19 21" fill="none" stroke="currentColor" strokeWidth="7" />
+                <circle cx="24" cy="36" r="5.2" fill="var(--color-orange)" />
+              </g>
+              <path className="ft-mark-line" d={MARK_LINE} fill="none" stroke="var(--color-orange)" strokeWidth="0.9" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset="0" opacity="0" />
             </svg>
             <span aria-hidden className="flex flex-1 justify-between">
               {WORD.split('').map((c, i) => (
