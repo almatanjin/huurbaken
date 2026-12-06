@@ -129,7 +129,8 @@
     "line1": "Verkoop met",
     "line2": "uw huurders erin",
     "call": "Bel ons",
-    "offer": "Vraag een bod aan"
+    "offer": "Vraag een bod aan",
+    "photoAlt": "Een lachend stel houdt de sleutels omhoog van het pand dat ze net hebben gekocht, naast een rood bord met “verkocht”"
   },
   "journey": {
     "title": "Zo verloopt de verkoop",
