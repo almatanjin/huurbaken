@@ -1,0 +1,12 @@
+# Not part of the site: local tools, archives and data
+.claude
+*.tgz
+data
+public/images/_candidates
+node_modules
+.next
+coverage
+playwright-report
+test-results
+.env
+.env.*
