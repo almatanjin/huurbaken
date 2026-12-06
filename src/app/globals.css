@@ -148,29 +148,36 @@
 .fold { font-size: 15px; color: var(--color-faint); }
 .fnew { font-family: var(--font-display); font-size: clamp(19px, 1.7vw, 26px); letter-spacing: -0.02em; line-height: 1.2; }
 
-/* Journey */
-.journey { display: flex; flex-direction: column; gap: 12px; }
-.jitem { border: 0; border-radius: 24px; background: var(--color-stone); color: var(--color-ink); font-family: inherit; text-align: left; cursor: pointer; padding: 0; overflow: hidden; position: relative; transition: background-color 0.9s ease; }
-.jhead { display: flex; align-items: center; gap: 14px; width: 100%; padding: 20px 22px; }
-.jbody { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.8s var(--ease-in-out-quart); }
-.jitem[data-open='true'] .jbody { grid-template-rows: 1fr; }
-.jbody > div { overflow: hidden; }
-.jopen-label { display: none; }
-@media (min-width: 900px) {
-  .journey { flex-direction: row; min-height: 540px; }
-  .jitem { flex: 0 0 76px; min-width: 0; transition: flex-grow 1.1s var(--ease-in-out-quart), background-color 0.9s ease; flex-grow: 0; }
-  .jitem[data-open='true'] { flex-grow: 1; }
-  .jhead { position: absolute; inset: 0; flex-direction: column; justify-content: space-between; padding: 24px 0; transition: opacity 0.4s; }
-  .jhead .jtitle { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 15px; }
-  .jopen-label { display: block; writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.2em; font-size: 13px; font-weight: 600; }
-  .jitem[data-open='true'] .jhead { opacity: 0; pointer-events: none; }
-  .jbody { display: block; position: absolute; inset: 0; }
-  .jbody > div { position: absolute; inset: 0; min-width: 380px; opacity: 0; transform: translateY(16px); transition: opacity 0.6s, transform 0.7s var(--ease-out-expo); }
-  .jitem[data-open='true'] .jbody > div { opacity: 1; transform: none; transition-delay: 0.5s; }
+/* Journey: pinned route section (Journey.tsx, journey-scene.ts) */
+.journey-veil { --bg: var(--page-bg, var(--color-paper)); background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 0%, transparent) 26%), linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 85%, transparent) 22%, color-mix(in srgb, var(--bg) 0%, transparent) 52%); }
+@media (min-width: 768px) { .journey-veil { background: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 90%, transparent) 26%, color-mix(in srgb, var(--bg) 0%, transparent) 52%), linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 0%, transparent) 22%), linear-gradient(270deg, color-mix(in srgb, var(--bg) 85%, transparent) 0%, color-mix(in srgb, var(--bg) 0%, transparent) 22%); } }
+/* Before GSAP takes over (Journey.tsx), only the active step shows; GSAP then animates the change. */
+.jstep { grid-area: 1 / 1; visibility: hidden; }
+.jstep.on { visibility: visible; }
+.jtitle { overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.jtitle > span { display: block; will-change: transform; }
+.jrail { height: min(52vh, 440px); width: 200px; }
+.jnode { position: absolute; left: 0; display: flex; align-items: center; gap: 10px; transform: translateY(-50%); white-space: nowrap; }
+.jdot { width: 15px; height: 15px; border-radius: 50%; background: var(--color-paper); box-shadow: inset 0 0 0 1.5px var(--color-line); transition: background-color 0.4s, box-shadow 0.4s, transform 0.5s var(--ease-out-expo); }
+.jnode.done .jdot { background: var(--color-orange); box-shadow: inset 0 0 0 1.5px var(--color-orange); }
+.jnode.on .jdot { transform: scale(1.25); box-shadow: inset 0 0 0 1.5px var(--color-orange), 0 0 0 5px rgb(235 106 44 / 0.15); }
+.jname { font-size: 14px; color: var(--color-faint); transition: color 0.4s; }
+.jnode.done .jname { color: var(--color-ink); }
+
+/* Why Huurbaken: editorial rows */
+.why-rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-line); transform-origin: 0 50%; }
+.why-hover { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; z-index: 1; background: var(--color-orange); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.7s var(--ease-out-expo); }
+.why-end { height: 1px; }
+/* Hover uses translate/scale (separate from transform) so it never fights GSAP's entrance tweens */
+.why-title { transition: translate 0.55s var(--ease-out-expo); }
+.why-num > span { transition: color 0.3s; }
+.why-dots circle { fill: var(--color-ink); transform-box: fill-box; transform-origin: center; transition: fill 0.3s, scale 0.45s var(--ease-out-expo); transition-delay: calc(var(--k) * 22ms); }
+@media (hover: hover) {
+  .why-row:hover .why-hover { transform: scaleX(1); }
+  .why-row:hover .why-title { translate: 10px 0; }
+  .why-row:hover .why-num > span { color: var(--color-orange-deep); }
+  .why-row:hover .why-dots circle { fill: var(--color-orange); scale: 1.35; }
 }
-.pxi path { transform-box: fill-box; transform-origin: center; }
-.jitem[data-open='true'] .pxi path { animation: pxin 0.45s var(--ease-out-expo) both; }
-@keyframes pxin { from { opacity: 0; transform: scale(0.2); } }
 
 /* Reviews marquee */
 .mq { display: flex; gap: 16px; width: max-content; animation: marq 48s linear infinite; }

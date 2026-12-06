@@ -134,33 +134,30 @@
   "journey": {
     "title": "Zo verloopt de verkoop",
     "step": "Stap",
-    "open": "OPEN",
     "steps": [
       {
         "title": "Waardebepaling",
         "meta": "Dag 1–2",
-        "body": "Vertel ons over het pand. Een taxateur bekijkt de huurlijst, de contracten en de staat, meestal zonder uw huurders te bezoeken.",
-        "alt": "Pixelicoon van een huis"
+        "body": "Vertel ons over het pand. Een taxateur bekijkt de huurlijst, de contracten en de staat, meestal zonder uw huurders te bezoeken."
       },
       {
         "title": "Vast bod",
         "meta": "Binnen 48 uur",
-        "body": "Een schriftelijk bod met prijs, kosten en voorwaarden. Het verandert alleen als de gegevens die u gaf niet klopten.",
-        "alt": "Pixelicoon van een hand die een bod doet"
+        "body": "Een schriftelijk bod met prijs, kosten en voorwaarden. Het verandert alleen als de gegevens die u gaf niet klopten."
       },
       {
         "title": "Notaris",
         "meta": "2–6 weken",
-        "body": "U kiest de datum. De notaris maakt de akte op, draagt de huurcontracten over en verrekent de borgsommen.",
-        "alt": "Pixelicoon van een raket, voor een snelle overdracht"
+        "body": "U kiest de datum. De notaris maakt de akte op, draagt de huurcontracten over en verrekent de borgsommen."
       },
       {
         "title": "Betaling",
         "meta": "Dag van overdracht",
-        "body": "De volledige koopsom staat op de dag van overdracht op uw rekening. Elke huurder krijgt een persoonlijke brief van ons.",
-        "alt": "Pixelicoon van een huissleutel"
+        "body": "De volledige koopsom staat op de dag van overdracht op uw rekening. Elke huurder krijgt een persoonlijke brief van ons."
       }
-    ]
+    ],
+    "sceneLabel": "Een lijntekening van een stad van bovenaf, met een oranje route die langs vier markeringen naar het verkochte pand loopt",
+    "progress": "Voortgang door de vier stappen"
   },
   "reviews": {
     "title": "Vertrouwd door eigenaren in heel Nederland",

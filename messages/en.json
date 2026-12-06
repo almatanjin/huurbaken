@@ -134,33 +134,30 @@
   "journey": {
     "title": "The journey of selling",
     "step": "Step",
-    "open": "OPEN",
     "steps": [
       {
         "title": "Valuation",
         "meta": "Day 1–2",
-        "body": "Tell us about the property. A valuer reviews the rent roll, leases and condition, usually without visiting your tenants.",
-        "alt": "Pixel icon of a house"
+        "body": "Tell us about the property. A valuer reviews the rent roll, leases and condition, usually without visiting your tenants."
       },
       {
         "title": "Fixed offer",
         "meta": "Within 48 hours",
-        "body": "A written offer with the price, costs and conditions. It only changes if the facts you gave were wrong.",
-        "alt": "Pixel icon of a hand making an offer"
+        "body": "A written offer with the price, costs and conditions. It only changes if the facts you gave were wrong."
       },
       {
         "title": "Notary",
         "meta": "2–6 weeks",
-        "body": "You choose the date. The notary prepares the deed, transfers the leases and settles the deposits.",
-        "alt": "Pixel icon of a rocket, for a fast transfer"
+        "body": "You choose the date. The notary prepares the deed, transfers the leases and settles the deposits."
       },
       {
         "title": "Payment",
         "meta": "Transfer day",
-        "body": "The full price is paid on the transfer day. Every tenant gets a personal letter from us.",
-        "alt": "Pixel icon of a house key"
+        "body": "The full price is paid on the transfer day. Every tenant gets a personal letter from us."
       }
-    ]
+    ],
+    "sceneLabel": "A line drawing of a city seen from above, with an orange route that leads past four markers to the property being sold",
+    "progress": "Progress through the four steps"
   },
   "reviews": {
     "title": "Trusted by owners across the Netherlands",
