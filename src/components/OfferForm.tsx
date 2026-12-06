@@ -130,9 +130,9 @@ export default function OfferForm() {
 
   return (
     <section id="offer" aria-labelledby={`${uid}-title`} className="wrap pb-24 md:pb-36">
-      <div className="cf-wrap relative flex flex-wrap items-stretch gap-[clamp(32px,5vw,80px)] overflow-hidden rounded-[28px] bg-ink p-5 text-paper sm:rounded-[36px] sm:p-[clamp(28px,4.5vw,72px)]">
+      <div className="cf-wrap relative flex flex-wrap items-stretch gap-[clamp(32px,5vw,80px)] overflow-clip rounded-[28px] bg-ink p-5 text-paper sm:rounded-[36px] sm:p-[clamp(28px,4.5vw,72px)]">
         <span className="cf-glow" aria-hidden />
-        <div className="cf-left relative flex flex-[1_1_320px] flex-col gap-5">
+        <div className="cf-left relative flex min-w-0 flex-[1_1_320px] flex-col gap-5">
           <p className="eyebrow text-orange">{t('eyebrow')}</p>
           <h2 id={`${uid}-title`} className="display text-[clamp(36px,4.4vw,68px)]">{t('title')}</h2>
           <p className="m-0 max-w-[420px] text-paper/65">{t('intro')}</p>
@@ -146,7 +146,7 @@ export default function OfferForm() {
           <p className="m-0 mt-auto pt-5 text-[13px] text-paper/50">{t('assurance')}</p>
         </div>
 
-        <div className="cf-card relative flex min-h-[520px] flex-[1.2_1_440px] flex-col gap-[18px] rounded-[22px] bg-paper p-5 text-ink sm:rounded-[26px] sm:p-[clamp(22px,3vw,36px)]">
+        <div className="cf-card relative flex min-h-[520px] min-w-0 flex-[1.2_1_440px] flex-col gap-[18px] rounded-[22px] bg-paper p-5 text-ink sm:rounded-[26px] sm:p-[clamp(22px,3vw,36px)]">
           {status === 'sent' ? (
             <div className="cf-step my-auto items-center text-center" role="status">
               <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden>
@@ -218,11 +218,11 @@ export default function OfferForm() {
 
               <div className="mt-auto flex items-center justify-between gap-2.5 pt-2">
                 {step > 1 ? (
-                  <button type="button" className="pill l back" onClick={() => { setErrors({}); setStep((s) => (s - 1) as Step); }}>
-                    <span className="ic"><BackIcon /></span>{t('back')}
+                  <button type="button" className="pill l back shrink-0 max-[479px]:p-[5px]" onClick={() => { setErrors({}); setStep((s) => (s - 1) as Step); }}>
+                    <span className="ic"><BackIcon /></span><span className="max-[479px]:sr-only">{t('back')}</span>
                   </button>
                 ) : <span />}
-                <button type="submit" className="pill o" disabled={status === 'sending'}>
+                <button type="submit" className="pill o min-w-0 whitespace-normal text-left leading-tight" disabled={status === 'sending'}>
                   {status === 'sending' ? t('sending') : step < 4 ? t('next', { name: names[step].toLowerCase() }) : t('submit')}
                   <span className="ic"><ArrowIcon /></span>
                 </button>
