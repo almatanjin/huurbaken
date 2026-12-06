@@ -41,42 +41,80 @@
   },
   "cases": {
     "title": "Properties we recently bought",
-    "note": "Test data · fictional cases",
     "caseLabel": "Huurbaken case",
     "tenantsStayed": "Tenants stayed",
     "offerMade": "Offer made",
     "transfer": "Transfer",
     "status": "Status",
     "completed": "Completed",
+    "photoBy": "Photo",
     "items": [
       {
-        "name": "Keizersgracht 214",
-        "tags": "Canal house · Amsterdam · 6 apartments",
+        "name": "Prinsengracht",
+        "tags": "Canal houses · Amsterdam · 6 apartments",
         "city": "Amsterdam-Centrum",
         "units": "6 rented apartments, 1 shop",
         "offer": "€2.1M – €2.4M",
         "weeks": "4 weeks",
-        "image": "Canal house on the Keizersgracht in Amsterdam"
+        "image": "Canal houses along the Prinsengracht in Amsterdam at dusk, their windows lit and reflected in the water"
       },
       {
-        "name": "Blok West",
-        "tags": "Apartment block · Rotterdam · 18 units",
-        "city": "Rotterdam-West",
-        "units": "18 rented apartments",
+        "name": "Parklaan",
+        "tags": "Brick mansion · Rotterdam · 8 apartments",
+        "city": "Rotterdam-Centrum",
+        "units": "8 rented apartments",
         "offer": "€3.6M – €3.9M",
         "weeks": "6 weeks",
-        "image": "Apartment block in Rotterdam-West"
+        "image": "Brick mansion with white window frames behind a wrought-iron gate on the Parklaan in Rotterdam"
       },
       {
-        "name": "Hofje Zuid",
-        "tags": "Courtyard homes · Utrecht · 9 units",
-        "city": "Utrecht-Zuid",
-        "units": "9 rented family homes",
+        "name": "Maliebaan",
+        "tags": "Stately mansion · Utrecht · 9 apartments",
+        "city": "Utrecht-Oost",
+        "units": "9 rented apartments",
         "offer": "€2.7M – €2.9M",
         "weeks": "3 weeks",
-        "image": "Courtyard homes in Utrecht-Zuid"
+        "image": "Stately brick mansion with a tiled roof and dormers on the tree-lined Maliebaan in Utrecht"
+      },
+      {
+        "name": "Witte Villa",
+        "tags": "Classical villa · Rotterdam · 5 apartments",
+        "city": "Rotterdam-Centrum",
+        "units": "5 rented apartments",
+        "offer": "€3.1M – €3.4M",
+        "weeks": "5 weeks",
+        "image": "White classical villa with Corinthian columns and a balustraded terrace in Rotterdam"
+      },
+      {
+        "name": "Willemspark",
+        "tags": "Classical mansion · The Hague · 10 apartments",
+        "city": "Den Haag-Centrum",
+        "units": "10 rented apartments",
+        "offer": "€6.8M – €7.3M",
+        "weeks": "8 weeks",
+        "image": "White classical mansion with arched windows behind a hedge in the Willemspark, The Hague"
+      },
+      {
+        "name": "Torenvilla",
+        "tags": "Double villa · Haarlem · 6 apartments",
+        "city": "Haarlem-Zuid",
+        "units": "6 rented apartments",
+        "offer": "€4.4M – €4.8M",
+        "weeks": "6 weeks",
+        "image": "Red-and-white brick double villa with two slate towers on a quiet street in Haarlem"
+      },
+      {
+        "name": "Landgoed",
+        "tags": "Country house · Wassenaar · 4 apartments",
+        "city": "Wassenaar",
+        "units": "4 rented apartments",
+        "offer": "€9.2M – €9.9M",
+        "weeks": "10 weeks",
+        "image": "Brick country house with a green copper bell tower, balcony and lawn in Wassenaar"
       }
-    ]
+    ],
+    "show": "Show {name}",
+    "transferIn": "Transfer in {weeks}"
   },
   "why": {
     "title": "Where certainty meets a fair price",

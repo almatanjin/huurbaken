@@ -41,42 +41,80 @@
   },
   "cases": {
     "title": "Panden die wij onlangs kochten",
-    "note": "Testdata · fictieve voorbeelden",
     "caseLabel": "Huurbaken-aankoop",
     "tenantsStayed": "Huurders bleven",
     "offerMade": "Ons bod",
     "transfer": "Overdracht",
     "status": "Status",
     "completed": "Afgerond",
+    "photoBy": "Foto",
     "items": [
       {
-        "name": "Keizersgracht 214",
-        "tags": "Grachtenpand · Amsterdam · 6 appartementen",
+        "name": "Prinsengracht",
+        "tags": "Grachtenpanden · Amsterdam · 6 appartementen",
         "city": "Amsterdam-Centrum",
         "units": "6 verhuurde appartementen, 1 winkel",
         "offer": "€ 2,1 – 2,4 mln",
         "weeks": "4 weken",
-        "image": "Grachtenpand aan de Keizersgracht in Amsterdam"
+        "image": "Grachtenpanden aan de Prinsengracht in Amsterdam bij schemering, met verlichte ramen die in het water spiegelen"
       },
       {
-        "name": "Blok West",
-        "tags": "Appartementencomplex · Rotterdam · 18 woningen",
-        "city": "Rotterdam-West",
-        "units": "18 verhuurde appartementen",
+        "name": "Parklaan",
+        "tags": "Herenhuis · Rotterdam · 8 appartementen",
+        "city": "Rotterdam-Centrum",
+        "units": "8 verhuurde appartementen",
         "offer": "€ 3,6 – 3,9 mln",
         "weeks": "6 weken",
-        "image": "Appartementencomplex in Rotterdam-West"
+        "image": "Bakstenen herenhuis met witte kozijnen achter een smeedijzeren hek aan de Parklaan in Rotterdam"
       },
       {
-        "name": "Hofje Zuid",
-        "tags": "Hofwoningen · Utrecht · 9 woningen",
-        "city": "Utrecht-Zuid",
-        "units": "9 verhuurde eengezinswoningen",
+        "name": "Maliebaan",
+        "tags": "Statig herenhuis · Utrecht · 9 appartementen",
+        "city": "Utrecht-Oost",
+        "units": "9 verhuurde appartementen",
         "offer": "€ 2,7 – 2,9 mln",
         "weeks": "3 weken",
-        "image": "Hofwoningen in Utrecht-Zuid"
+        "image": "Statig bakstenen herenhuis met pannendak en dakkapellen aan de lommerrijke Maliebaan in Utrecht"
+      },
+      {
+        "name": "Witte Villa",
+        "tags": "Klassieke villa · Rotterdam · 5 appartementen",
+        "city": "Rotterdam-Centrum",
+        "units": "5 verhuurde appartementen",
+        "offer": "€ 3,1 – 3,4 mln",
+        "weeks": "5 weken",
+        "image": "Witte klassieke villa met Korinthische zuilen en een terras met balustrade in Rotterdam"
+      },
+      {
+        "name": "Willemspark",
+        "tags": "Klassiek herenhuis · Den Haag · 10 appartementen",
+        "city": "Den Haag-Centrum",
+        "units": "10 verhuurde appartementen",
+        "offer": "€ 6,8 – 7,3 mln",
+        "weeks": "8 weken",
+        "image": "Wit klassiek herenhuis met boogramen achter een haag in het Willemspark, Den Haag"
+      },
+      {
+        "name": "Torenvilla",
+        "tags": "Dubbele villa · Haarlem · 6 appartementen",
+        "city": "Haarlem-Zuid",
+        "units": "6 verhuurde appartementen",
+        "offer": "€ 4,4 – 4,8 mln",
+        "weeks": "6 weken",
+        "image": "Rood-witte bakstenen dubbele villa met twee leien torens aan een rustige straat in Haarlem"
+      },
+      {
+        "name": "Landgoed",
+        "tags": "Landhuis · Wassenaar · 4 appartementen",
+        "city": "Wassenaar",
+        "units": "4 verhuurde appartementen",
+        "offer": "€ 9,2 – 9,9 mln",
+        "weeks": "10 weken",
+        "image": "Bakstenen landhuis met groen koperen klokkentorentje, balkon en gazon in Wassenaar"
       }
-    ]
+    ],
+    "show": "Toon {name}",
+    "transferIn": "Overdracht in {weeks}"
   },
   "why": {
     "title": "Zekerheid en een eerlijke prijs",
