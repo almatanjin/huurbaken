@@ -123,13 +123,19 @@ export default function ScrollFx() {
         gsap.fromTo(band, { scale: 0.94 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'top 30%', scrub: true } });
       }
 
-      // Reviews: the whole page fades to matte black and back
+      // Reviews: the whole page eases to matte black while the section holds the middle of the screen, and back.
+      // A toggle with a timed tween, not a scrub: a scrub left the page half grey for most of the scroll.
       const dark = document.querySelector('[data-dark-section]');
       if (dark) {
-        gsap.timeline({ scrollTrigger: { trigger: dark, start: 'top bottom', end: 'bottom top', scrub: 0.6 } })
-          .to(root, { '--page-bg': '#1D1D1F', '--page-fg': '#F7F6F2', duration: 1, ease: 'sine.inOut' })
-          .to(root, { duration: 0.6 })
-          .to(root, { '--page-bg': '#F7F6F2', '--page-fg': '#1D1D1F', duration: 1, ease: 'sine.inOut' });
+        const LIGHT = { '--page-bg': '#F7F6F2', '--page-fg': '#1D1D1F' };
+        const MATTE = { '--page-bg': '#121212', '--page-fg': '#F2F1EC' };
+        gsap.set(root, LIGHT);
+        const to = (v: typeof LIGHT) => gsap.to(root, { ...v, duration: 0.9, ease: 'power2.inOut', overwrite: true });
+        ScrollTrigger.create({
+          trigger: dark, start: 'top 55%', end: 'bottom 45%',
+          onEnter: () => to(MATTE), onEnterBack: () => to(MATTE),
+          onLeave: () => to(LIGHT), onLeaveBack: () => to(LIGHT)
+        });
       }
 
       // FAQ

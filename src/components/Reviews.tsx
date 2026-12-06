@@ -24,9 +24,11 @@ export default async function Reviews() {
   const row2 = [...items.slice(2), ...items.slice(0, 2), ...items.slice(2), ...items.slice(0, 2)];
   return (
     <section id="reviews" className="overflow-hidden py-24 md:py-32" aria-labelledby="reviews-title" data-dark-section>
-      <h2 id="reviews-title" className="display wrap mx-auto mb-3 max-w-[18ch] text-center text-[clamp(34px,4vw,56px)]" data-reveal="up">{t('title')}</h2>
-      <p className="mb-10 text-center"><span className="rounded-full border border-dashed border-current px-3 py-1 text-xs font-semibold opacity-70">{t('note')}</span></p>
-      <div className="flex flex-col gap-4">
+      <h2 id="reviews-title" aria-label={t('title')} className="display wrap mx-auto mb-10 text-center text-[clamp(22px,7vw,40px)] leading-[1.05] md:mb-14 md:text-[clamp(40px,4.4vw,64px)]" data-reveal="up">
+        <span aria-hidden className="block whitespace-nowrap">{t('line1')}</span>
+        <span aria-hidden className="block whitespace-nowrap">{t('line2')}</span>
+      </h2>
+      <div className="mx-auto flex max-w-[1600px] flex-col gap-4 overflow-hidden">
         <div className="mq">{row1.map((r, i) => <Card key={`a${i}`} r={r} i={i} rating={t('rating')} />)}</div>
         <div className="mq r" aria-hidden>{row2.map((r, i) => <Card key={`b${i}`} r={r} i={i + 2} rating={t('rating')} />)}</div>
       </div>

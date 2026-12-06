@@ -165,7 +165,8 @@
   },
   "reviews": {
     "title": "Vertrouwd door eigenaren in heel Nederland",
-    "note": "Testdata · fictieve eigenaren",
+    "line1": "Vertrouwd door eigenaren",
+    "line2": "in heel Nederland",
     "rating": "5 van de 5",
     "items": [
       {

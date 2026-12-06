@@ -165,7 +165,8 @@
   },
   "reviews": {
     "title": "Trusted by owners across the Netherlands",
-    "note": "Test data · fictional owners",
+    "line1": "Trusted by owners",
+    "line2": "across the Netherlands",
     "rating": "5 out of 5",
     "items": [
       {
