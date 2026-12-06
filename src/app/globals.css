@@ -96,7 +96,8 @@
 .hero-line > span { display: block; animation: rise 1s var(--ease-out-expo) both; }
 .hero-line + .hero-line > span { animation-delay: 0.09s; }
 @keyframes rise { from { transform: translateY(105%); } }
-.notch { position: absolute; background: var(--color-paper); }
+/* Tabs cut into a photo edge: they start 2px past the edge (clipped by the rounded frame), so no hairline of photo shows above them while the frame scales. */
+.notch { position: absolute; background: var(--page-bg, var(--color-paper)); }
 
 /* Hero frame. --t: 1 = resting inset, 0 = open to the page padding (tweened by GSAP in ScrollFx).
    --inset is how far the clip sits in from each side; everything on the edge follows it. */
