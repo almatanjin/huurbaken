@@ -238,7 +238,7 @@
     "name": "Full name",
     "email": "Email",
     "phone": "Phone",
-    "consent": "Huurbaken may contact me about this property. This is a demo: test data only.",
+    "consent": "Huurbaken may contact me about this property.",
     "errors": {
       "required": "Please fill this in.",
       "postcode": "Use a Dutch postcode, like 1017 AB.",
@@ -268,7 +268,6 @@
     "title": "Privacy",
     "updated": "Last updated: 6 December 2026",
     "body": [
-      "Huurbaken is a fictional company. This website is a demo and only processes test data.",
       "When you send the offer form, we use your details only to contact you about your property. We do not share them with third parties.",
       "You can ask us to see or delete your details at any time by emailing info@huurbaken.nl."
     ],

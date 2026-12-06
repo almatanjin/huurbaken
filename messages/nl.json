@@ -244,7 +244,7 @@
     "name": "Volledige naam",
     "email": "E-mailadres",
     "phone": "Telefoonnummer",
-    "consent": "Huurbaken mag contact met mij opnemen over dit pand. Dit is een demo: alleen testgegevens.",
+    "consent": "Huurbaken mag contact met mij opnemen over dit pand.",
     "errors": {
       "required": "Vul dit veld in.",
       "postcode": "Gebruik een Nederlandse postcode, zoals 1017 AB.",
@@ -274,7 +274,6 @@
     "title": "Privacy",
     "updated": "Laatst bijgewerkt: 6 december 2026",
     "body": [
-      "Huurbaken is een fictief bedrijf. Deze website is een demo en verwerkt alleen testgegevens.",
       "Als u het formulier verstuurt, gebruiken wij uw gegevens alleen om contact met u op te nemen over uw pand. Wij delen ze niet met derden.",
       "U kunt ons altijd vragen uw gegevens in te zien of te verwijderen via info@huurbaken.nl."
     ],
