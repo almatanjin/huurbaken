@@ -1,81 +1,151 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from '@/i18n/navigation';
-import { useLocale } from 'next-intl';
-import { ChatIcon, InstagramIcon } from './icons';
+import { ArrowIcon, PhoneIcon } from './icons';
 import { SITE } from '@/lib/site';
 import { otherLocale, type Locale } from '@/lib/locale';
 
 const LINK_TARGETS = ['/#how', '/#cases', '/#why', '/#offer', '/#faq', '/privacy'];
+const WORD = 'huurbaken';
+// The header's house mark, as one path so it can be drawn as a line before it fills in
+const MARK = 'M6 44V20L24 5l18 15v24H6zM14 22v18h5v-6h10v6h5V22h-5v8H19v-8h-5zM21.5 11h5v5h-5z';
 
+type LenisLike = { scrollTo: (t: number, o?: object) => void };
+
+/**
+ * Footer: a call to action, menu and contact columns, then the big wordmark across the bottom.
+ * Micro animations (GSAP): columns rise in, the hairline draws, the house mark draws as a line and fills,
+ * the letters rise one by one and hop when the pointer passes, and the back-to-top ring tracks page progress.
+ */
 export default function Footer() {
   const t = useTranslations('footer');
   const locale = useLocale() as Locale;
   const links = t.raw('links') as string[];
-  const svg = useRef<SVGSVGElement>(null);
-  const spot = useRef<SVGCircleElement>(null);
+  const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const el = svg.current, c = spot.current;
-    if (!el || !c || window.matchMedia('(hover: none)').matches) return;
-    let tx = 500, ty = 100, x = 500, y = 100, raf = 0, active = false;
-    const loop = () => {
-      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-      c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1));
-      if (active || Math.abs(tx - x) > 0.5) raf = requestAnimationFrame(loop);
+    const el = root.current;
+    if (!el) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const q = gsap.utils.selector(el);
+    const mm = gsap.matchMedia();
+
+    // Back-to-top ring: always on, it just mirrors scroll position
+    const ring = gsap.fromTo(q('.ft-ring'), { attr: { 'stroke-dashoffset': 1 } }, {
+      attr: { 'stroke-dashoffset': 0 }, ease: 'none',
+      scrollTrigger: { trigger: document.documentElement, start: 0, end: 'max', scrub: 0.4 }
+    });
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const cols = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 80%' } });
+      cols.from(q('.ft-cta > *'), { y: 36, opacity: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' })
+        .from(q('.ft-col'), { y: 28, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 0.15)
+        .from(q('.ft-col li'), { y: 14, opacity: 0, duration: 0.5, stagger: 0.035, ease: 'power2.out' }, 0.3);
+
+      const big = gsap.timeline({ scrollTrigger: { trigger: q('.ft-big')[0], start: 'top 92%' } });
+      big.from(q('.ft-rule'), { scaleX: 0, duration: 1.3, ease: 'expo.out' })
+        .from(q('.ft-meta > *'), { y: 12, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power2.out' }, 0.1)
+        .set(q('.ft-mark-line'), { opacity: 1 }, 0.15)
+        .fromTo(q('.ft-mark-line'), { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 1.1, ease: 'power2.inOut' }, 0.15)
+        .from(q('.ft-mark-fill'), { opacity: 0, duration: 0.6, ease: 'power1.out' }, 1.05)
+        .to(q('.ft-mark-line'), { opacity: 0, duration: 0.6 }, 1.35)
+        .from(q('.ft-l'), { yPercent: 105, duration: 1, stagger: 0.05, ease: 'power4.out' }, 0.3);
+    });
+
+    // Letters hop when the pointer crosses them (mouse only)
+    const letters = q('.ft-l') as HTMLElement[];
+    const hop = (e: Event) => gsap.fromTo(e.currentTarget as HTMLElement, { y: 0 }, {
+      keyframes: [{ y: '-0.08em', duration: 0.22, ease: 'power2.out' }, { y: 0, duration: 0.5, ease: 'bounce.out' }],
+      overwrite: 'auto'
+    });
+    const fine = window.matchMedia('(hover: hover)').matches;
+    if (fine) letters.forEach((l) => l.addEventListener('pointerenter', hop));
+
+    return () => {
+      if (fine) letters.forEach((l) => l.removeEventListener('pointerenter', hop));
+      ring.scrollTrigger?.kill(); ring.kill();
+      mm.revert();
     };
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      tx = ((e.clientX - r.left) / r.width) * 1000; ty = ((e.clientY - r.top) / r.height) * 205;
-    };
-    const enter = (e: PointerEvent) => { move(e); x = tx; y = ty; active = true; c.style.setProperty('r', '110px'); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); };
-    const leave = () => { active = false; c.style.setProperty('r', '0px'); };
-    el.addEventListener('pointermove', move); el.addEventListener('pointerenter', enter); el.addEventListener('pointerleave', leave);
-    return () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', move); el.removeEventListener('pointerenter', enter); el.removeEventListener('pointerleave', leave); };
   }, []);
 
-  const word = (fill: string) => (
-    <text x="0" y="170" textLength="1000" lengthAdjust="spacingAndGlyphs" fontFamily="var(--font-display)" fontWeight="500" fontSize="228" letterSpacing="-8" fill={fill}>huurbaken</text>
-  );
+  const toTop = () => {
+    const lenis = (globalThis as unknown as { __lenis?: LenisLike }).__lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <footer className="flex min-h-[100svh] flex-col bg-white" data-footer>
-      <div className="w-full px-4 pt-8 sm:px-8 sm:pt-[clamp(32px,4vw,56px)]">
-        <svg ref={svg} viewBox="0 0 1000 205" role="img" aria-label="huurbaken" className="wordmark block h-auto w-full" data-reveal="up">
-          <defs><clipPath id="hb-spot"><circle ref={spot} className="spot" cx="500" cy="100" r="0" /></clipPath></defs>
-          {word('#E9E7E1')}
-          <g clipPath="url(#hb-spot)"><rect x="-20" y="-20" width="1040" height="245" fill="#1D1D1F" />{word('#F7F6F2')}</g>
-        </svg>
-      </div>
-      <div className="mt-auto flex w-full flex-wrap items-start justify-between gap-12 px-4 pb-10 pt-12 sm:px-8 sm:pb-[clamp(32px,4vw,56px)]">
-        <div className="flex flex-[1_1_320px] flex-col gap-9">
-          <div>
-            <h2 className="mb-2.5 text-[clamp(28px,2.6vw,38px)] font-normal tracking-[-0.02em]">{t('country')}</h2>
-            <p className="m-0 whitespace-pre-line">{t('address')}</p>
+    <footer ref={root} className="overflow-hidden bg-white">
+      <div className="mx-auto w-full max-w-[1600px] px-4 pt-20 sm:px-8 md:pt-28">
+        <div className="grid gap-14 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10">
+          <div className="ft-cta max-w-[560px]">
+            <h2 className="display m-0 text-[clamp(32px,3.6vw,56px)] leading-[1.02] tracking-[-0.035em]">{t('cta')}</h2>
+            <p className="m-0 mt-4 max-w-[40ch] text-[15px] leading-[1.6] text-muted md:text-[17px]">{t('ctaText')}</p>
+            <div className="mt-7 flex flex-wrap gap-2.5">
+              <Link href="/#offer" className="pill">{links[3]}<span className="ic"><ArrowIcon /></span></Link>
+              <a href={SITE.phoneHref} className="pill l">{SITE.phoneDisplay}<span className="ic"><PhoneIcon /></span></a>
+            </div>
           </div>
-          <div>
-            <h2 className="mb-2.5 text-[clamp(28px,2.6vw,38px)] font-normal tracking-[-0.02em]">{t('contact')}</h2>
-            <p className="m-0">
-              <a href={SITE.phoneHref} className="text-ink no-underline hover:text-orange-deep">{SITE.phoneDisplay}</a>
-              {' · '}
-              <a href={`mailto:${SITE.email}`} className="text-ink no-underline hover:text-orange-deep">{SITE.email}</a>
-            </p>
-          </div>
-          <div className="flex gap-3">
-            <a href={SITE.whatsapp} aria-label="WhatsApp" className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-ink text-ink transition-colors hover:bg-ink hover:text-white"><ChatIcon /></a>
-            <a href={SITE.linkedin} aria-label="LinkedIn" className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-ink font-semibold text-ink no-underline transition-colors hover:bg-ink hover:text-white">in</a>
-            <a href={SITE.instagram} aria-label="Instagram" className="grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-ink text-ink transition-colors hover:bg-ink hover:text-white"><InstagramIcon /></a>
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-[1fr_1.3fr]">
+            <nav aria-labelledby="ft-menu" className="ft-col">
+              <h3 id="ft-menu" className="ft-label">{t('menu')}</h3>
+              <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                {links.map((l, i) => (
+                  <li key={l}><Link href={LINK_TARGETS[i]} className="ft-link">{l}</Link></li>
+                ))}
+                <li><Link href="/" locale={otherLocale(locale)} hrefLang={otherLocale(locale)} className="ft-link">{t('otherLanguage')}</Link></li>
+              </ul>
+            </nav>
+            <div className="ft-col">
+              <h3 className="ft-label">{t('contact')}</h3>
+              <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                <li><a href={SITE.phoneHref} className="ft-link">{SITE.phoneDisplay}</a></li>
+                <li><a href={`mailto:${SITE.email}`} className="ft-link">{SITE.email}</a></li>
+              </ul>
+              <h3 className="ft-label mt-8">{t('office')}</h3>
+              <p className="m-0 text-[17px] text-ink">{t('address')}</p>
+            </div>
           </div>
         </div>
-        <nav aria-label="Footer" className="grid flex-[1.4_1_480px] grid-cols-2 gap-x-8 gap-y-3.5 text-[clamp(17px,1.5vw,21px)] font-medium sm:grid-cols-3">
-          {links.map((l, i) => (
-            <Link key={l} href={LINK_TARGETS[i]} className="text-ink no-underline hover:text-orange-deep">{l}</Link>
-          ))}
-          <Link href="/" locale={otherLocale(locale)} hrefLang={otherLocale(locale)} className="text-ink no-underline hover:text-orange-deep">{t('otherLanguage')}</Link>
-        </nav>
-        <p className="m-0 mt-2 w-full border-t border-[#eceae4] pt-5 text-[13px] text-muted">{t('rights', { year: new Date().getFullYear() })}</p>
+
+        <div className="ft-big mt-20 md:mt-28">
+          <div className="relative">
+            <span aria-hidden className="ft-rule" />
+            <div className="ft-meta flex items-center justify-between gap-4 py-5 text-[13px] text-muted">
+              <p className="m-0">{t('rights', { year: new Date().getFullYear() })}</p>
+              <button type="button" onClick={toTop} className="ft-top" aria-label={t('top')}>
+                <span className="hidden sm:inline">{t('top')}</span>
+                <span className="ft-top-ic">
+                  <svg viewBox="0 0 48 48" aria-hidden className="absolute inset-0 h-full w-full -rotate-90">
+                    <circle cx="24" cy="24" r="22" fill="none" stroke="var(--color-line)" strokeWidth="1.5" />
+                    <circle className="ft-ring" cx="24" cy="24" r="22" fill="none" stroke="var(--color-orange)" strokeWidth="1.5" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
+                  </svg>
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden className="ft-arrow">
+                    <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Big logo: mark + wordmark spread edge to edge along the bottom */}
+          <div aria-label={SITE.name} role="img" className="ft-word flex items-end gap-[0.06em] pb-4 pt-2 font-display text-[min(16.5vw,264px)] font-medium leading-[0.8] tracking-[-0.04em] text-ink sm:pb-6">
+            <svg viewBox="0 0 48 48" aria-hidden className="mb-[0.02em] h-[0.74em] w-[0.74em] flex-none overflow-visible">
+              <path className="ft-mark-fill" d={MARK} fill="currentColor" fillRule="evenodd" />
+              <path className="ft-mark-line" d={MARK} fill="none" stroke="var(--color-orange)" strokeWidth="0.9" strokeLinejoin="round" pathLength={1} strokeDasharray="1" strokeDashoffset="0" opacity="0" />
+            </svg>
+            <span aria-hidden className="flex flex-1 justify-between">
+              {WORD.split('').map((c, i) => (
+                <span key={i} className="inline-block overflow-hidden pt-[0.08em]"><span className="ft-l inline-block">{c}</span></span>
+              ))}
+            </span>
+          </div>
+        </div>
       </div>
     </footer>
   );

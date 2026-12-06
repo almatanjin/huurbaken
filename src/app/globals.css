@@ -244,14 +244,27 @@
 .dr.d2 { animation-delay: 0.5s; }
 @keyframes drawIn { to { stroke-dashoffset: 0; } }
 
-/* Cursor glow */
-.cursor-blob { position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; z-index: 30; background: radial-gradient(circle, rgb(235 106 44 / 0.34), rgb(250 240 200 / 0.28) 42%, rgb(220 231 247 / 0.18) 58%, transparent 70%); filter: blur(28px); mix-blend-mode: multiply; opacity: 0; transition: opacity 0.5s; will-change: transform; }
-.cursor-dot { position: fixed; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--color-orange); pointer-events: none; z-index: 70; opacity: 0; transition: opacity 0.3s; will-change: transform; }
-@media (hover: none), (pointer: coarse) { .cursor-blob, .cursor-dot { display: none; } }
-
-/* Footer wordmark spotlight */
-.wordmark { cursor: none; }
-.spot { transition: r 0.45s var(--ease-out-expo); }
+/* Footer */
+.ft-label { margin: 0 0 14px; font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--color-faint); }
+.ft-link {
+  position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 2px 0;
+  font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--color-ink); text-decoration: none;
+}
+.ft-link::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-orange);
+  margin-left: -14px; scale: 0; transition: scale 0.35s var(--ease-out-expo);
+}
+.ft-link { transition: translate 0.45s var(--ease-out-expo), color 0.25s; }
+.ft-rule { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--color-line); transform-origin: 0 50%; }
+.ft-top { display: inline-flex; align-items: center; gap: 12px; border: 0; background: none; padding: 0; font: inherit; color: var(--color-ink); cursor: pointer; }
+.ft-top-ic { position: relative; display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; }
+.ft-word .ft-l { will-change: transform; }
+@media (hover: hover) {
+  .ft-link:hover { translate: 14px 0; color: var(--color-orange-deep); }
+  .ft-link:hover::before { scale: 1; }
+  .ft-top:hover .ft-arrow { animation: ftUp 0.6s var(--ease-out-expo); }
+}
+@keyframes ftUp { 0% { translate: 0 0; } 45% { translate: 0 -26px; } 46% { translate: 0 26px; } 100% { translate: 0 0; } }
 }
 
 @media (prefers-reduced-motion: reduce) {

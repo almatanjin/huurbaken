@@ -259,11 +259,15 @@
     "again": "Opnieuw beginnen"
   },
   "footer": {
-    "country": "Nederland",
-    "address": "Herengracht [00], 1017 [XX]\nAmsterdam, Nederland",
+    "cta": "Een verhuurde woning verkopen?",
+    "ctaText": "Stuur ons het adres. Binnen 48 uur heeft u een schriftelijk bod.",
+    "menu": "Menu",
     "contact": "Contact",
+    "office": "Kantoor",
+    "address": "Amsterdam, Nederland",
+    "rights": "© {year} Huurbaken. Alle rechten voorbehouden.",
+    "top": "Naar boven",
     "links": ["Hoe het werkt", "Wat wij kopen", "Waarom wij", "Vraag een bod aan", "Veelgestelde vragen", "Privacy"],
-    "rights": "© {year} Huurbaken · KvK [00000000] · Fictief bedrijf, alleen testdata",
     "otherLanguage": "English"
   },
   "privacy": {

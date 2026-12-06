@@ -253,11 +253,15 @@
     "again": "Start again"
   },
   "footer": {
-    "country": "Netherlands",
-    "address": "Herengracht [00], 1017 [XX]\nAmsterdam, Netherlands",
+    "cta": "Have a rented home to sell?",
+    "ctaText": "Send us the address. You get a written offer within 48 hours.",
+    "menu": "Menu",
     "contact": "Contact",
+    "office": "Office",
+    "address": "Amsterdam, Netherlands",
+    "rights": "© {year} Huurbaken. All rights reserved.",
+    "top": "Back to top",
     "links": ["How it works", "What we buy", "Why us", "Get an offer", "FAQ", "Privacy"],
-    "rights": "© {year} Huurbaken · KvK [00000000] · Fictional company, test data only",
     "otherLanguage": "Nederlands"
   },
   "privacy": {
